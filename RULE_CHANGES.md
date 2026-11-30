@@ -46,5 +46,5 @@ The digital game made these choices. Write them into the rulebook, or decide dif
 ## 4. Map (no change to the printed board)
 
 The digital map was read automatically from `ROMA_Map.pdf`. Seven route numbers on the Carthaginian
-coast were misread and have been fixed in the game; the printed board is correct. Twelve more were read from your
-close-ups. Eight routes, mostly around Cyrene, still use estimates (listed in `DESIGN_NOTES.md`).
+coast were misread and have been fixed in the game; the printed board is correct. Twenty more were corrected from your
+close-ups. Four sea routes still use estimates (listed in `DESIGN_NOTES.md`).

@@ -42,19 +42,15 @@ Carthage, since it is the same purple), and Sea Peril routes come from the sea-m
 
 Route numbers were corrected by hand where the automatic reading was wrong or missing (see `OVERRIDES` in
 `tools/make_mapdata.py`), using `ROMA_Map.pdf` and the designer's close-ups.
-These 8 routes are still estimates:
+These 4 routes are still estimates:
 
-- Cyrene – Paraetonium (land): 2
-- Cyrene – Berenice (sea): 1
-- Cyrene – Syracusae (sea): 4
-- Paraetonium – Alexandria (land): 3
 - Berenice – Leptis Magna (sea): 3
 - Leptis Magna – Girba (sea): 2
-- Byzantium – Aegean junction (sea): 2
+- Byzantium – Aegean junction (sea): 2 (the unnumbered stretch from the Hellespont to Byzantium)
 - Aegean junction – Aegean junction (sea): 1
 
-Sea Peril routes: Cyrene–Syracusae, Salamis–Alexandria, Salamis–Rhodus, Caralis–Massilia, Carthago Nova–Gades,
-Rhodus–Alexandria, Massilia–Palma, Byzantium–Sinope and Attalia–Antiochia (sea).
+Sea Peril routes: Antiochia–Attalia, Cnossus–Alexandria, Cyrene–Syracusae, Salamis–Alexandria, Salamis–Rhodus,
+Caralis–Massilia, Carthago Nova–Gades, Rhodus–Alexandria, Massilia–Palma, Byzantium–Sinope.
 
 ## Balance observations from computer-only test games
 

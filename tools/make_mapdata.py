@@ -26,6 +26,9 @@ OVERRIDES = {
     ('Narona', 'Dyrrhachium', False): 5, ('Thessalonice', 'Byzantium', False): 4, ('Nicaea', 'Byzantium', False): 2,
     ('Nicaea', 'Attalia', False): 4, ('Antiochia', 'Attalia', True): (5, True), ('Rhodus', 'Attalia', True): 3,
     ('Rhodus', 'Miletus', True): 3, ('Pergamun', 'Ephesus', True): 3,
+    ('Cyrene', 'Paraetonium', False): 6, ('Cyrene', 'Paraetonium', True): 4, ('Paraetonium', 'Alexandria', False): 6,
+    ('Paraetonium', 'Alexandria', True): 5, ('Cyrene', 'Berenice', True): 2, ('Cyrene', 'Syracusae', True): (8, True),
+    ('Cnossus', 'Alexandria', True): (7, True), ('Salamis', 'Rhodus', True): (6, True),
     ('Thessalonice', 'J100', True): (7, False), ('Demetria', 'J100', True): (6, False), ('Athenae', 'J101', True): (7, False),
 }
 nm = lambda i: nodes[i]['name'] or f'J{i}'
