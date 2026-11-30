@@ -63,8 +63,13 @@
     return Math.max(need, Math.ceil(t * 1.1));
   }
 
+  // Civilizations listed here play an aggressive style (set via AI.aggressive, e.g. from tools/batch.js).
+  const aggressive = new Set();
+  const isAggro = (g, pid) => aggressive.has(g.P(pid).civ);
+
   async function military(g, pid) {
     const p = g.P(pid);
+    const ag = isAggro(g, pid);
     // 1. defend threatened cities with nearby field armies
     for (const c of g.citiesOf(pid)) {
       const t = threatNear(g, pid, c.id, 4);
@@ -79,6 +84,18 @@
       }
     }
     if (g.s.paxUntil >= g.s.turn) return;
+    // 1b. re-check marches on enemy cities: call off the attack if the target has become too strong
+    for (const a of g.armiesOf(pid)) {
+      if (a.dest == null || !a.path.length || a.u.col) continue;
+      const tc = g.s.cities[a.dest]; if (!tc || tc.owner === pid) continue;
+      const myCP = strength(g, [a], pid, 'attack', { n: a.dest });
+      const def = defenseAt(g, a.dest, pid) + (g.citiesOf(tc.owner).some(x => x.b.walls && DIST[x.id][a.dest] <= 3) ? 5 : 0);
+      if (myCP <= def * (ag ? 1.05 : 1.15)) {
+        a.path = []; a.dest = null;
+        const home = g.citiesOf(pid).map(c => ({ c, t: g.turnsTo(a, c.id) })).sort((x, y) => x.t - y.t)[0];
+        if (home && home.t < Infinity) { try { await g.order(a, home.c.id); } catch (e) { } }
+      }
+    }
     // 2. armies already marching keep going (handled by beginTurn); pick new targets for idle forces
     const idle = g.armiesOf(pid).filter(a => g.s.armies.includes(a) && !a.path.length && g.canMove(a) && !a.u.col && g.unitCount(a) > 0 && a.pos.n != null);
     for (const a of idle) {
@@ -97,14 +114,14 @@
         if (kInf + kEl > 0 || send.heroes.length < a.heroes.length) { try { force = g.split(a, send); } catch (e) { continue; } }
       }
       const myCP = strength(g, [force], pid, 'attack', force.pos);
-      if (g.unitCount(force) < (g.s.turn < 12 ? 4 : 3)) { if (force !== a) g.mergeAt(force); continue; }
+      if (g.unitCount(force) < (ag ? 2 : g.s.turn < 12 ? 4 : 3)) { if (force !== a) g.mergeAt(force); continue; }
       // targets: enemy cities and lone enemy armies at nodes
       let best = null;
       for (const c of Object.values(g.s.cities)) {
         if (c.owner === pid) continue;
-        const t = g.turnsTo(force, c.id); if (t === Infinity || t > 14) continue;
+        const t = g.turnsTo(force, c.id); if (t === Infinity || t > (ag ? 10 : 14)) continue;
         const def = defenseAt(g, c.id, pid) + (g.citiesOf(c.owner).some(x => x.b.walls && DIST[x.id][c.id] <= 3) ? 5 : 0);
-        if (myCP <= def * 1.25 + 1) continue;
+        if (ag ? myCP <= def * 1.05 : myCP <= def * 1.25 + 1) continue;
         const value = 10 + c.pop * 2 + (c.capitalOf ? 15 : 0) + (c.b.masterpiece ? 20 : 0);
         const score = value - t * 1.5 - def;
         if (!best || score > best.score) best = { n: c.id, score };
@@ -138,11 +155,17 @@
       for (let i = 0; i < 4; i++) {
         const grow = g.canGrowInfra(c);
         const threat = threatNear(g, pid, c.id, 8);
+        const here0 = g.s.armies.filter(a => a.owner === pid && a.pos.n === c.id);
+        const isCap = c.capitalOf === p.civ;
+        const guards = here0.reduce((t, a) => t + g.unitCount(a), 0);
+        const capGuard = isCap && g.s.turn >= 8 && guards < 2;
         const here = g.s.armies.filter(a => a.owner === pid && a.pos.n === c.id);
         const garrison = strength(g, here, pid, 'defend', { n: c.id });
         let item = null;
         const boughtUnit = c.bought.some(b => b === 'inf' || b === 'elite');
-        const early = g.s.turn < 10;
+        const ag = isAggro(g, pid);
+        const early = g.s.turn < (ag ? 5 : 10);
+        const unitPop = ag ? 4 : 6;
         // an Aqueduct that costs 3+ Population waits until the home territory is settled
         const costlyAq = g.cost(pid, 'aqueduct').P >= 3 && sites > 0 && g.citiesOf(pid).length < 6;
         if (c.pop >= 5 && c.b.aqueduct < 1 && !costlyAq && affordable(g, c, 'aqueduct', false)) item = 'aqueduct';
@@ -150,13 +173,15 @@
         else if (c.pop >= 10 && !c.b.colosseum && affordable(g, c, 'colosseum', false)) item = 'colosseum';
         else if (threat > garrison && (!boughtUnit || threatNear(g, pid, c.id, 2) > garrison) && (c.pop >= 5 || threatNear(g, pid, c.id, 2) > garrison) && affordable(g, c, 'elite', false)) item = 'elite';
         else if (threat > garrison && (!boughtUnit || threatNear(g, pid, c.id, 2) > garrison) && (c.pop >= 4 || threatNear(g, pid, c.id, 2) > garrison) && affordable(g, c, 'inf', false)) item = 'inf';
+        else if (capGuard && c.pop >= 3 && affordable(g, c, 'elite', false)) item = 'elite';
+        else if (capGuard && c.pop >= 3 && affordable(g, c, 'inf', false)) item = 'inf';
         else if (p.masterpiece == null && g.s.turn >= 12 && !g.whyNot(c, 'masterpiece')) item = 'masterpiece';
         else if (civ.waterDouble && c.pop >= 3 && usefulPort(g, pid, c, siteList) && affordable(g, c, 'port', false)) item = 'port';
-        else if (sites > colonistsNow() && colonistsNow() < maxCol && c.pop >= (c.b.aqueduct || g.cost(pid, 'aqueduct').P >= 3 ? colonyPop : Math.min(colonyPop, 5)) && g.citiesOf(pid).length < 14 && affordable(g, c, 'colony', grow)) { item = 'colony'; }
+        else if (sites > colonistsNow() && colonistsNow() < maxCol && !(isCap && g.s.turn >= 10 && c.pop - g.cost(pid, 'colony').P < 3) && c.pop >= (c.b.aqueduct || g.cost(pid, 'aqueduct').P >= 3 ? colonyPop : Math.min(colonyPop, 5)) && g.citiesOf(pid).length < 14 && affordable(g, c, 'colony', grow)) { item = 'colony'; }
         else if (c.capitalOf === p.civ && c.pop >= 6 && !c.b.walls && g.s.turn >= 15 && affordable(g, c, 'walls', grow)) item = 'walls';
         else if (civ.waterDouble && c.pop >= 4 && !g.citiesOf(pid).some(x => x.b.port) && affordable(g, c, 'port', grow)) item = 'port';
-        else if (!boughtUnit && !early && (c.pop >= 6 || !grow) && affordable(g, c, 'elite', grow)) item = 'elite';
-        else if (!boughtUnit && !early && (c.pop >= 6 || !grow) && affordable(g, c, 'inf', grow)) item = 'inf';
+        else if (!boughtUnit && !early && (c.pop >= unitPop || !grow) && affordable(g, c, 'elite', grow)) item = 'elite';
+        else if (!boughtUnit && !early && (c.pop >= unitPop || !grow) && affordable(g, c, 'inf', grow)) item = 'inf';
         else if (!civ.noRoads && !c.bought.includes('road') && c.pop >= 6 && g.s.turn >= 10 && affordable(g, c, 'road', grow)) item = 'road';
         if (!item) break;
         await g.buy(c, item);
@@ -184,7 +209,7 @@
     }
   }
 
-  const AI = { act };
+  const AI = { act, aggressive };
   globalThis.ROMA_AI = AI;
   if (typeof module !== 'undefined') module.exports = AI;
 })();

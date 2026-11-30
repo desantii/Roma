@@ -73,16 +73,18 @@ Carthago Nova–Gades, Rhodus–Alexandria, Massilia–Palma, Byzantium–Sinope
 
 ## Balance observations from computer-only test games
 
-`node tools/batch.js 1000 5` plays 1000 computer-only games and prints statistics. Win rates with the
-current rules (Overwhelming Force needs 10 cities, Gallia's free Infantry from growth past 3, Roma's free
-Aqueduct, Grecia's Colonist at 2/3/3/3):
+`node tools/batch.js 1000 5` plays 1000 computer-only games and prints statistics. `AGGRO=rome` makes a
+nation's computer player attack early and often. Latest win rates with the current rules (Overwhelming
+Force needs 10 cities, Gallia's free Infantry from growth past 3, Roma's free Aqueduct, Grecia's Colonist
+at 2/3/3/3) and the current computer players, which guard their capital and call off hopeless attacks:
 
-| Players | Grecia | Gallia | Aegyptus | Carthago | Roma | Overwhelming Force wins |
-|---|---|---|---|---|---|---|
-| 3 | 51.5% | 30.3% | – | – | 18.2% | 16% |
-| 4 + Carthago | 64.0% | 24.2% | – | 10.8% | 1.0% | 4% |
-| 4 + Aegyptus | 22.6% | 42.6% | 18.2% | – | 16.6% | 27% |
-| 5 | 30.6% | 30.8% | 26.7% | 6.2% | 5.7% | 3% |
+| Players | Grecia | Gallia | Aegyptus | Carthago | Roma |
+|---|---|---|---|---|---|
+| 3 | 52.1% | 20.5% | – | – | 27.4% |
+| 5 | 35.2% | 18.5% | 24.1% | 11.9% | 10.3% |
 
-- Roma does badly whenever Carthago plays: it loses its capital in about 1 in 6 such games.
+- An aggressive Roma wins far less (0.3% at 5 players, 3% at 3 players). Attacks march at 1 segment per
+  turn, so defenders see them coming and buy units, defenders win ties, and Walls and Phalanxes add to
+  defence. Two out of three Roman attacks fail.
+- Roma still loses its capital in about 1 in 4 five-player games, mostly to Carthago crossing from Sardinia and Sicily.
 - These results come from a simple computer opponent, so treat them as hints, not verdicts.
