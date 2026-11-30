@@ -316,7 +316,7 @@
     if (c.mil) chips.push(`<span class="chip bad">Militarized: ${c.mil} turns left</span>`);
     if (c.fresh) chips.push(`<span class="chip warn">Produces next turn</span>`);
     const block = g.growthBlockReason(c);
-    chips.push(block ? `<span class="chip warn">Growth blocked: ${block}. Storage capped at ${c.pop}.</span>` : RES.every(k => c.silo[k] >= 1) ? `<span class="chip good">Ready to grow${c.pop >= 8 ? ' (consumes 3 extra)' : ''}</span>` : `<span class="chip">Needs a full Wine+Oil+Grain set to grow</span>`);
+    chips.push(block ? `<span class="chip warn">Growth blocked: ${block}. Storage capped at ${c.pop}.</span>` : RES.every(k => c.silo[k] >= 1) ? `<span class="chip good">Ready to grow${c.pop >= 8 && !g.growthRules(c).noBigCityCost ? ' (consumes 3 extra)' : ''}</span>` : `<span class="chip">Needs a full Wine+Oil+Grain set to grow</span>`);
     const bl = [];
     if (c.b.aqueduct) bl.push(`Aqueduct${c.b.aqueduct > 1 ? ' ×2' : ''}`); if (c.b.colosseum) bl.push('Colosseum'); if (c.b.port) bl.push('Port'); if (c.b.walls) bl.push('Walls (+5 CP within 3)'); if (c.b.masterpiece) bl.push(`${CIVS[c.b.masterpiece].masterpiece} (+3 res, +3 CP within 5)`);
     let html = `<div><h3 class="row"><span class="swatch" style="background:${civ.color};border-color:var(--rule)"></span>${esc(p.name)}</h3><h2>${esc(n.name)}</h2></div>

@@ -13,6 +13,7 @@ easy to change; tell Claude which ones you want different.
 | Overwhelming Force | Also requires controlling **at least 10 cities** (designer's change after simulation). Gallia's long routes and lack of roads now slow its path to this victory. | `checkVictory` in `game/engine.js` |
 | Grecia Colonist | Costs **2 Population + 3/3/3**, like the others (was 2/2/2/2), designer's change after simulation. | `CIVS.greece.costs.colony` in `game/rules.js` |
 | Roma free building | **Free Aqueduct** in the capital instead of a free Colosseum (designer's change after simulation). | `CIVS.rome.freeBuilding` in `game/rules.js` |
+| Roma growth | Roman cities grow **without Aqueducts or a Colosseum**, and growth from Population 8 costs **no extra resources** (designer's change after simulation). Maximum stays 12. | `CIVS.rome.growth` in `game/rules.js` |
 | Gallia milestone | Free Infantry every time any city grows **past Population 3** (was 2), designer's change after simulation. | `CIVS.gaul.milestones` in `game/rules.js` |
 | Pax Mediterranea | Both conditions need at least **15 cities**. Read literally, "more than double every opponent's cities" ends the game on turn ~10 the moment one player founds a third city. | `checkVictory` in `game/engine.js` |
 | Growth per turn | A city grows at most **once per turn**. The full WOG set is not consumed, so without this limit it would grow without end. | `produce` in `game/engine.js` |

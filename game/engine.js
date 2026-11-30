@@ -83,14 +83,19 @@
     armiesAt(pos) { const k = this.posKey(pos); return this.s.armies.filter(a => this.posKey(a.pos) === k); }
     nodeDist(pos, n) { if (pos.n != null) return DIST[pos.n][n]; const r = MAP.routes[pos.r]; return Math.min(pos.k + DIST[r.a][n], r.len - pos.k + DIST[r.b][n]); }
     roadFull(r) { return !r.sea && (this.s.roads[r.id] || 0) >= r.len; }
+    // Optional per-civilization growth rules (civ.growth): { noInfra, noBigCityCost, maxPop }.
+    growthRules(c) { return this.civ(c.owner).growth || {}; }
+    maxPop(c) { return this.growthRules(c).maxPop || MAX_POP; }
     canGrowInfra(c) {
-      if (c.pop >= MAX_POP) return false;
+      if (c.pop >= this.maxPop(c)) return false;
+      if (this.growthRules(c).noInfra) return true;
       if (c.pop >= 10) return c.b.aqueduct >= 2 && c.b.colosseum >= 1;
       if (c.pop >= 5) return c.b.aqueduct >= 1;
       return true;
     }
     growthBlockReason(c) {
-      if (c.pop >= MAX_POP) return 'Maximum Population';
+      if (c.pop >= this.maxPop(c)) return 'Maximum Population';
+      if (this.growthRules(c).noInfra) return null;
       if (c.pop >= 10 && !(c.b.aqueduct >= 2 && c.b.colosseum >= 1)) return 'Needs 2 Aqueducts + 1 Colosseum';
       if (c.pop >= 5 && c.b.aqueduct < 1) return 'Needs an Aqueduct';
       return null;
@@ -224,7 +229,7 @@
       const wog = RES.every(k => c.silo[k] >= 1);
       if (wog && this.canGrowInfra(c)) {
         let ok = true;
-        if (c.pop >= 8) {
+        if (c.pop >= 8 && !this.growthRules(c).noBigCityCost) {
           const spare = RES.reduce((t, k) => t + c.silo[k] - 1, 0);
           if (spare >= 3) { for (let i = 0; i < 3; i++) { const k = RES.slice().sort((x, y) => c.silo[y] - c.silo[x])[0]; c.silo[k]--; } }
           else ok = false;
@@ -735,7 +740,7 @@
           const k = await this.io.choose(pid, { kind: 'unit', title: 'The Blessing of Mars', options: [{ value: 'elite', label: civ.elite.name }, { value: 'inf', label: 'Infantry' }], best: 'elite' });
           this.addUnits(pid, cap.id, { [k]: 1 }); return;
         }
-        case 'bacchus': { const c = await anyCity('Add 1 Population', c => (this.canGrowInfra(c) ? 10 : 0) + c.pop); if (c && c.pop < MAX_POP) { c.pop++; this.milestone(c); } return; }
+        case 'bacchus': { const c = await anyCity('Add 1 Population', c => (this.canGrowInfra(c) ? 10 : 0) + c.pop); if (c && c.pop < this.maxPop(c)) { c.pop++; this.milestone(c); } return; }
         case 'village': {
           const homes = this.citiesOf(pid).filter(c => MAP.nodes[c.id].terr === p.civ);
           const sites = MAP.nodes.filter(n => n.name && !s.cities[n.id] && homes.some(c => DIST[c.id][n.id] <= 10) && !s.armies.some(a => a.owner !== pid && a.pos.n === n.id));
@@ -804,7 +809,7 @@
           const pop = x => this.citiesOf(x.id).reduce((t, c) => t + c.pop, 0);
           const sorted = all.slice().sort((a, b) => pop(b) - pop(a));
           const hi = this.citiesOf(sorted[0].id).sort((a, b) => b.pop - a.pop)[0]; if (hi && hi.pop > 1) hi.pop--;
-          const lo = this.citiesOf(sorted[sorted.length - 1].id).sort((a, b) => a.pop - b.pop)[0]; if (lo && lo.pop < MAX_POP) lo.pop++;
+          const lo = this.citiesOf(sorted[sorted.length - 1].id).sort((a, b) => a.pop - b.pop)[0]; if (lo && lo.pop < this.maxPop(lo)) lo.pop++;
           return;
         }
         case 'gambit': {
@@ -826,7 +831,7 @@
         }
         case 'conscription': for (const x of all) { const c = this.capitalOf(x.id); if (c) this.addUnits(x.id, c.id, { inf: 1 }); } return;
         case 'golden': for (const x of all) {
-          const c = await this.pickCity(x.id, 'Golden Age: add 1 Population', this.citiesOf(x.id).filter(c => c.pop < MAX_POP), c => (this.canGrowInfra(c) ? 10 : 0) + c.pop);
+          const c = await this.pickCity(x.id, 'Golden Age: add 1 Population', this.citiesOf(x.id).filter(c => c.pop < this.maxPop(c)), c => (this.canGrowInfra(c) ? 10 : 0) + c.pop);
           if (c) { c.pop++; this.milestone(c); }
         } return;
         case 'census': for (const x of all) x.extraGods = 1; return;

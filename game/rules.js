@@ -10,6 +10,9 @@
       inf: { cp: 1 },
       milestones: { at: [4, 6, 8, 10, 12], unit: 'elite' },
       freeBuilding: 'aqueduct', // designer's change after simulation (was a free Colosseum)
+      // Designer's change after simulation: Roman cities need no Aqueduct or Colosseum to grow,
+      // and growth from Population 8 costs no extra resources.
+      growth: { noInfra: true, noBigCityCost: true },
       costs: {
         colony: C(2, 3, 3, 3), road: C(0, 1, 1, 1), aqueduct: C(2, 2, 2, 2), colosseum: C(3, 3, 3, 3),
         port: C(2, 3, 1, 1), walls: C(4, 4, 3, 3), inf: C(1, 2, 1, 2), elite: C(2, 3, 1, 2),

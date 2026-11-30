@@ -14,6 +14,8 @@ if (process.env.GREECE_MS) E.RULES.CIVS.greece.milestones.at = process.env.GREEC
 // AGGRO=rome,gaul makes those civilizations play aggressively.
 // GROW=rome makes those civilizations focus on growing big cities.
 if (process.env.GROW) for (const c of process.env.GROW.split(',')) AI.growers.add(c);
+// ROME_GROWTH=noInfra,noBigCityCost,maxPop20 removes Rome's growth limits for testing.
+if (process.env.ROME_GROWTH) { const o = {}; for (const k of process.env.ROME_GROWTH.split(',')) { if (k.startsWith('maxPop')) o.maxPop = +k.slice(6); else o[k] = true; } E.RULES.CIVS.rome.growth = o; }
 if (process.env.AGGRO) for (const c of process.env.AGGRO.split(',')) AI.aggressive.add(c);
 const games = +process.argv[2] || 100, np = +process.argv[3] || 5, fourth = process.argv[4] || 'carthage';
 const base = np === 3 ? ['rome', 'greece', 'gaul'] : np === 4 ? ['rome', 'greece', 'gaul', fourth] : ['rome', 'greece', 'gaul', 'carthage', 'egypt'];
