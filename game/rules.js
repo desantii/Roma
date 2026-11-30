@@ -40,7 +40,7 @@
       name: 'Gallia', adj: 'Gallic', color: '#2f7a45', light: '#a9d3b4',
       elite: { key: 'cavalry', name: 'Cavalry', cp: 2, bonus: 'doublemove', max: 0 },
       inf: { cp: 1, attackBonus: 1, max: 3 },
-      milestones: { growPast: 2, unit: 'inf' },
+      milestones: { growPast: 3, unit: 'inf' },
       noRoads: true, noWalls: true,
       costs: {
         colony: C(3, 3, 3, 3), road: null, aqueduct: C(3, 3, 3, 3), colosseum: C(4, 4, 4, 4),

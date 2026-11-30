@@ -6,6 +6,8 @@ require(path.join(__dirname, '../game/rules.js'));
 const E = require(path.join(__dirname, '../game/engine.js'));
 const AI = require(path.join(__dirname, '../game/ai.js'));
 const io = { choose: async (pid, req) => req.best };
+// Optional experiment: ROME_FREE=aqueduct node tools/batch.js ...
+if (process.env.ROME_FREE) E.RULES.CIVS.rome.freeBuilding = process.env.ROME_FREE;
 const games = +process.argv[2] || 100, np = +process.argv[3] || 5, fourth = process.argv[4] || 'carthage';
 const base = np === 3 ? ['rome', 'greece', 'gaul'] : np === 4 ? ['rome', 'greece', 'gaul', fourth] : ['rome', 'greece', 'gaul', 'carthage', 'egypt'];
 

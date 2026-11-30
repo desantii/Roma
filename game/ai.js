@@ -14,9 +14,16 @@
     return strength(g, def, owner, 'defend', { n });
   }
 
+  // Enemy strength that could reach node n soon. An army resting in its own city only counts when it is
+  // very close (within 2 segments); marching or field armies count within `radius`.
   function threatNear(g, pid, n, radius) {
     let t = 0;
-    for (const a of g.s.armies) if (a.owner !== pid && g.nodeDist(a.pos, n) <= radius) t += g.cp([a], a.owner, 'attack', { n }).cp;
+    for (const a of g.s.armies) {
+      if (a.owner === pid) continue;
+      const d = g.nodeDist(a.pos, n);
+      const home = a.pos.n != null && g.s.cities[a.pos.n] && g.s.cities[a.pos.n].owner === a.owner && !a.path.length;
+      if (d <= (home ? 2 : radius)) t += g.cp([a], a.owner, 'attack', { n }).cp;
+    }
     return t;
   }
 
@@ -125,10 +132,12 @@
     const colonistsNow = () => g.armiesOf(pid).reduce((t, a) => t + a.u.col, 0);
     const siteList = freeSites(g, pid), sites = siteList.length;
     const maxCol = civ.waterDouble ? 3 : 2;
+    // Rome (cheap Aqueduct, Legions at 4 and 6): grow each city to 6 before it sends settlers.
+    const colonyPop = 4; // tested: making Rome wait until 6 slowed its expansion and lost more cities
     for (const c of g.citiesOf(pid).sort((a, b) => b.pop - a.pop)) {
       for (let i = 0; i < 4; i++) {
         const grow = g.canGrowInfra(c);
-        const threat = threatNear(g, pid, c.id, 5);
+        const threat = threatNear(g, pid, c.id, 8);
         const here = g.s.armies.filter(a => a.owner === pid && a.pos.n === c.id);
         const garrison = strength(g, here, pid, 'defend', { n: c.id });
         let item = null;
@@ -139,11 +148,11 @@
         if (c.pop >= 5 && c.b.aqueduct < 1 && !costlyAq && affordable(g, c, 'aqueduct', false)) item = 'aqueduct';
         else if (c.pop >= 10 && c.b.aqueduct < 2 && affordable(g, c, 'aqueduct', false)) item = 'aqueduct';
         else if (c.pop >= 10 && !c.b.colosseum && affordable(g, c, 'colosseum', false)) item = 'colosseum';
-        else if (threat > garrison && affordable(g, c, 'elite', false)) item = 'elite';
-        else if (threat > garrison && affordable(g, c, 'inf', false)) item = 'inf';
+        else if (threat > garrison && (!boughtUnit || threatNear(g, pid, c.id, 2) > garrison) && (c.pop >= 5 || threatNear(g, pid, c.id, 2) > garrison) && affordable(g, c, 'elite', false)) item = 'elite';
+        else if (threat > garrison && (!boughtUnit || threatNear(g, pid, c.id, 2) > garrison) && (c.pop >= 4 || threatNear(g, pid, c.id, 2) > garrison) && affordable(g, c, 'inf', false)) item = 'inf';
         else if (p.masterpiece == null && g.s.turn >= 12 && !g.whyNot(c, 'masterpiece')) item = 'masterpiece';
         else if (civ.waterDouble && c.pop >= 3 && usefulPort(g, pid, c, siteList) && affordable(g, c, 'port', false)) item = 'port';
-        else if (sites > colonistsNow() && colonistsNow() < maxCol && c.pop >= 4 && g.citiesOf(pid).length < 14 && affordable(g, c, 'colony', grow)) { item = 'colony'; }
+        else if (sites > colonistsNow() && colonistsNow() < maxCol && c.pop >= (c.b.aqueduct || g.cost(pid, 'aqueduct').P >= 3 ? colonyPop : Math.min(colonyPop, 5)) && g.citiesOf(pid).length < 14 && affordable(g, c, 'colony', grow)) { item = 'colony'; }
         else if (c.capitalOf === p.civ && c.pop >= 6 && !c.b.walls && g.s.turn >= 15 && affordable(g, c, 'walls', grow)) item = 'walls';
         else if (civ.waterDouble && c.pop >= 4 && !g.citiesOf(pid).some(x => x.b.port) && affordable(g, c, 'port', grow)) item = 'port';
         else if (!boughtUnit && !early && (c.pop >= 6 || !grow) && affordable(g, c, 'elite', grow)) item = 'elite';
