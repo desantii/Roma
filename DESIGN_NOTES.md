@@ -52,15 +52,14 @@ Caralis–Massilia, Carthago Nova–Gades, Rhodus–Alexandria, Massilia–Palma
 ## Balance observations from computer-only test games
 
 `node tools/batch.js 1000 5` plays 1000 computer-only games and prints statistics. Win rates with the
-current rules (including Caralis–Roma at 6 and Phalanx milestones at 4, 8, 12) and computer players:
+current rules (Gallia and Carthago claim each free Infantry once per city per Population level):
 
 | Players | Grecia | Gallia | Aegyptus | Carthago | Roma |
 |---|---|---|---|---|---|
-| 3 | 29.5% | 31.0% | – | – | 39.5% |
-| 4 + Carthago | 40.4% | 26.8% | – | 29.4% | 3.4% |
-| 4 + Aegyptus | 10.2% | 34.4% | 20.2% | – | 35.2% |
-| 5 | 20.3% | 32.4% | 15.0% | 21.7% | 10.6% |
+| 3 | 46.6% | 0.0% | – | – | 53.4% |
+| 4 + Carthago | 81.4% | 0.0% | – | 0.0% | 18.6% |
+| 4 + Aegyptus | 17.0% | 0.0% | 31.4% | – | 51.6% |
+| 5 | 34.8% | 0.0% | 36.4% | 0.0% | 28.8% |
 
-- Gallia now leads or ties in most setups, largely through its free Infantry.
-- Roma still struggles whenever Carthago is in the game.
+- Gallia and Carthago relied on re-earning free Infantry; without it neither wins. They need compensation.
 - These results come from a simple computer opponent, so treat them as hints, not verdicts.

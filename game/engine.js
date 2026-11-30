@@ -245,7 +245,8 @@
       const pid = c.owner, civ = this.civ(pid), m = civ.milestones;
       let unit = null;
       if (m.at) { if (m.at.includes(c.pop) && !c.ms.includes(c.pop)) { c.ms.push(c.pop); unit = m.unit; } }
-      else if (c.pop > m.growPast) unit = m.unit;
+      // Rulebook 3.3: each milestone is claimed once per city, even if Population is lost and regained.
+      else if (c.pop > m.growPast && !c.ms.includes(c.pop)) { c.ms.push(c.pop); unit = m.unit; }
       if (!unit) return;
       this.addUnits(pid, c.id, unit === 'elite' ? { elite: 1 } : { inf: 1 });
       this.log(`${this.nodeName(c.id)} grows to ${c.pop}: a free ${unit === 'elite' ? civ.elite.name : 'Infantry unit'} joins.`, pid);
