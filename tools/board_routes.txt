@@ -1,0 +1,132 @@
+# Route lengths read by eye from the designer's close-ups of the board (the version with fewer sea monsters).
+# tools/make_mapdata.py applies these over the automatic extraction from ROMA_Map.pdf.
+# Land: A|B|segments    Sea: SEA|A|B|segments|sea peril (1/0)
+Carthago|Utica|3
+Utica|Cirta|5
+Cirta|Portus Magnus|7
+Portus Magnus|Tingi|7
+Tingi|Sala|3
+Carthago|Girba|6
+Girba|Leptis Magna|6
+Leptis Magna|Berenice|9
+Berenice|Cyrene|3
+Cyrene|Paraetonium|6
+Paraetonium|Alexandria|6
+Carthago Nova|Valentia|6
+Carthago Nova|Corduba|4
+Corduba|Italica|3
+Italica|Gades|3
+Colonia Agrippina|Lutetia|8
+Colonia Agrippina|Augusta Treverorum|5
+Lutetia|Augusta Treverorum|6
+Augusta Treverorum|Argentoratae|6
+Lutetia|Avaricum|4
+Lutetia|Bribacte|4
+Avaricum|Bribacte|4
+Bribacte|Lugdunum|4
+Avaricum|Burdigala|4
+Burdigala|Lugdunum|7
+Burdigala|Tolosa|4
+Lugdunum|Massilia|4
+Tolosa|Massilia|4
+Tolosa|Narbo|3
+Massilia|Genua|4
+Lugdunum|Mediolanum|6
+Argentoratae|Vindonesoa|3
+Argentoratae|Mediolanum|5
+Vindonesoa|Augusta Vindelicorum|3
+Augusta Vindelicorum|Mediolanum|4
+Ratiobona|Vindobona|4
+Vindobona|Carmontum|2
+Carmontum|Aquincum|2
+Mediolanum|Aquileia|4
+Mediolanum|Cremona|3
+Genua|Cremona|3
+Cremona|Ravena|2
+Ravena|Arminium|2
+Arminium|Arretium|2
+Arminium|Ancona|2
+Pisae|Roma|3
+Arretium|Roma|2
+Ancona|Roma|3
+Aquileia|Salonae|6
+Aquincum|Narona|7
+Salonae|Narona|2
+Roma|Neapolis|3
+Neapolis|Beneventum|2
+Beneventum|Tarentum|2
+Tarentum|Brusindium|2
+Tarentum|Croton|3
+Croton|Rhegium|2
+Messana|Syracusae|2
+Messana|Panormus|3
+Panormus|Agrigentum|2
+Agrigentum|Syracusae|2
+Narona|Naissus|4
+Narona|Dyrrhachium|5
+Naissus|Philippoplis|3
+Philippoplis|Odessus|3
+Philippoplis|Byzantium|3
+Thessalonice|Philippoplis|2
+Thessalonice|Byzantium|4
+Dyrrhachium|Thessalonice|3
+Byzantium|Nicaea|2
+Nicaea|Pergamun|3
+Nicaea|Attalia|4
+Pergamun|Ephesus|2
+Ephesus|Miletus|1
+Miletus|Attalia|3
+Attalia|Antiochia|8
+Dyrrhachium|Bruthrotum|1
+Bruthrotum|Thebae|3
+Thessalonice|Demetria|2
+Demetria|Thebae|2
+Thebae|Athenae|1
+Athenae|Corinthus|1
+Corinthus|Sparta|1
+SEA|Utica|Portus Magnus|8|0
+SEA|Portus Magnus|Carthago Nova|3|0
+SEA|Carthago Nova|Gades|5|1
+SEA|Gades|Tingi|3|0
+SEA|Tingi|Sala|2|0
+SEA|Carthago Nova|Valentia|4|0
+SEA|Valentia|Palma|3|0
+SEA|Valentia|Tarraco|3|0
+SEA|Tarraco|Massilia|5|0
+SEA|Palma|Massilia|6|1
+SEA|Caralis|Massilia|6|1
+SEA|Narbo|Massilia|3|0
+SEA|Massilia|Genua|4|0
+SEA|Genua|Roma|4|0
+SEA|Aleria|Roma|3|0
+SEA|Roma|Caralis|4|0
+SEA|Roma|Neapolis|3|0
+SEA|Caralis|Carthago|3|0
+SEA|Carthago|Syracusae|5|0
+SEA|Carthago|Girba|4|0
+SEA|Girba|Leptis Magna|4|0
+SEA|Leptis Magna|Berenice|6|0
+SEA|Berenice|Cyrene|2|0
+SEA|Cyrene|Syracusae|8|1
+SEA|Cyrene|Paraetonium|4|0
+SEA|Paraetonium|Alexandria|5|0
+SEA|Messana|Syracusae|2|0
+SEA|Neapolis|Messana|4|0
+SEA|Ravena|Salonae|4|0
+SEA|Ancona|Salonae|3|0
+SEA|Ancona|Brusindium|5|0
+SEA|Brusindium|Dyrrhachium|2|0
+SEA|Odessus|Byzantium|4|0
+SEA|Byzantium|Sinope|6|1
+SEA|Athenae|Cnossus|4|0
+SEA|Cnossus|Miletus|4|0
+SEA|Ephesus|Miletus|2|0
+SEA|Pergamun|Ephesus|3|0
+SEA|Rhodus|Miletus|3|0
+SEA|Rhodus|Attalia|3|0
+SEA|Attalia|Antiochia|5|1
+SEA|Salamis|Rhodus|6|1
+SEA|Rhodus|Alexandria|6|1
+SEA|Cnossus|Alexandria|7|1
+SEA|Salamis|Alexandria|6|1
+SEA|Tyrus|Alexandria|4|0

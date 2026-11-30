@@ -40,14 +40,10 @@ easy to change; tell Claude which ones you want different.
 straight from `ROMA_Map.pdf`. Each nation's territory comes from the map colours (Hispania counts as
 Carthage, since it is the same purple), and Sea Peril routes come from the sea-monster icons.
 
-Route numbers were corrected by hand where the automatic reading was wrong or missing (see `OVERRIDES` in
-`tools/make_mapdata.py`), using `ROMA_Map.pdf` and the designer's close-ups.
-These 4 routes are still estimates:
-
-- Berenice – Leptis Magna (sea): 3
-- Leptis Magna – Girba (sea): 2
-- Byzantium – Aegean junction (sea): 2 (the unnumbered stretch from the Hellespont to Byzantium)
-- Aegean junction – Aegean junction (sea): 1
+Route numbers come from the designer's close-ups of the board wherever they cover it: `tools/board_routes.txt`
+lists them, and `tools/make_mapdata.py` applies them (plus two routes the extraction attached to the wrong
+city) over the automatic reading of `ROMA_Map.pdf`. 132 of 167 routes are checked this way. The only
+estimate left is the unnumbered stretch from the Hellespont to Byzantium (2 segments).
 
 Sea Peril routes: Antiochia–Attalia, Cnossus–Alexandria, Cyrene–Syracusae, Salamis–Alexandria, Salamis–Rhodus,
 Caralis–Massilia, Carthago Nova–Gades, Rhodus–Alexandria, Massilia–Palma, Byzantium–Sinope.
@@ -55,16 +51,16 @@ Caralis–Massilia, Carthago Nova–Gades, Rhodus–Alexandria, Massilia–Palma
 ## Balance observations from computer-only test games
 
 `node tools/batch.js 1000 5` plays 1000 computer-only games and prints statistics. Win rates with the
-current rules and computer players:
+current rules, the corrected map and the current computer players:
 
 | Players | Grecia | Gallia | Aegyptus | Carthago | Roma |
 |---|---|---|---|---|---|
-| 3 | 50.6% | 19.7% | – | – | 29.7% |
-| 4 + Carthago | 62.8% | 12.4% | – | 17.8% | 7.0% |
-| 4 + Aegyptus | 18.8% | 25.6% | 24.8% | – | 30.8% |
-| 5 | 32.0% | 18.0% | 26.0% | 9.3% | 14.7% |
+| 3 | 49.9% | 24.1% | – | – | 26.0% |
+| 4 + Carthago | 62.0% | 23.2% | – | 13.4% | 1.4% |
+| 4 + Aegyptus | 18.4% | 31.2% | 19.0% | – | 31.4% |
+| 5 | 38.8% | 32.4% | 12.2% | 12.3% | 4.3% |
 
-- In the 4-player game with Carthago, Roma loses its capital in about a third of games, mostly to
-  Carthaginian landings from Sardinia and Sicily, and Grecia grows unopposed.
-- Attacking is weak under these rules: an aggressive Roma won far less than a cautious one.
+- Whenever Carthago plays, Roma loses its capital in about half of games. Carthaginian fleets reach Roma
+  by sea via Caralis (3 + 4 segments at double speed), and the longer Libyan coast (Leptis Magna –
+  Berenice 9 by land, 6 by sea) turns Carthago toward Italy instead of east.
 - These results come from a simple computer opponent, so treat them as hints, not verdicts.
