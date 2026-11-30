@@ -41,7 +41,7 @@ straight from `ROMA_Map.pdf`. Each nation's territory comes from the map colours
 Carthage, since it is the same purple), and Sea Peril routes come from the sea-monster icons.
 
 Route numbers were corrected by hand where the automatic reading was wrong or missing (see `OVERRIDES` in
-`tools/make_mapdata.py`), using `ROMA_Map.pdf` and the designer's close-ups of a newer map version.
+`tools/make_mapdata.py`), using `ROMA_Map.pdf` and the designer's close-ups.
 These 8 routes are still estimates:
 
 - Cyrene – Paraetonium (land): 2
@@ -54,8 +54,7 @@ These 8 routes are still estimates:
 - Aegean junction – Aegean junction (sea): 1
 
 Sea Peril routes: Cyrene–Syracusae, Salamis–Alexandria, Salamis–Rhodus, Caralis–Massilia, Carthago Nova–Gades,
-Rhodus–Alexandria, Massilia–Palma, Byzantium–Sinope, Utica–Portus Magnus, Attalia–Antiochia (sea), and the
-Thessalonice, Demetria and Athenae lanes into the Aegean.
+Rhodus–Alexandria, Massilia–Palma, Byzantium–Sinope and Attalia–Antiochia (sea).
 
 ## Balance observations from computer-only test games
 
