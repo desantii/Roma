@@ -46,6 +46,6 @@ The digital game made these choices. Write them into the rulebook, or decide dif
 ## 4. Map (no change to the printed board)
 
 The digital map was read automatically from `ROMA_Map.pdf`. Seven route numbers on the Carthaginian
-coast were misread and have been fixed in the game; the printed board is correct. Another 18 routes
+coast were misread and have been fixed in the game; the printed board is correct. Another 20 routes
 had no readable number and still use estimates (listed in `DESIGN_NOTES.md`). Please check them
 against the board.
