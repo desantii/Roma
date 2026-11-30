@@ -1,0 +1,64 @@
+// Batch simulation with statistics: node tools/batch.js [games] [players] [fourthCiv]
+// Turn order is shuffled every game. Prints JSON stats to stdout.
+const path = require('path');
+require(path.join(__dirname, '../game/mapdata.js'));
+require(path.join(__dirname, '../game/rules.js'));
+const E = require(path.join(__dirname, '../game/engine.js'));
+const AI = require(path.join(__dirname, '../game/ai.js'));
+const io = { choose: async (pid, req) => req.best };
+const games = +process.argv[2] || 100, np = +process.argv[3] || 5, fourth = process.argv[4] || 'carthage';
+const base = np === 3 ? ['rome', 'greece', 'gaul'] : np === 4 ? ['rome', 'greece', 'gaul', fourth] : ['rome', 'greece', 'gaul', 'carthage', 'egypt'];
+
+function rng(seed) { return () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }; }
+function victoryType(reason) {
+  if (/Long Road/.test(reason)) return 'Long Road';
+  if (/Conquest/.test(reason)) return 'Conquest';
+  if (/Overwhelming/.test(reason)) return 'Overwhelming Force';
+  if (/Pax/.test(reason)) return 'Pax Mediterranea';
+  if (/Master of Knowledge/.test(reason)) return 'Master of Knowledge';
+  if (/last civilization/.test(reason)) return 'Last standing';
+  return 'Other';
+}
+
+(async () => {
+  const civStats = {}; for (const c of base) civStats[c] = { games: 0, wins: 0, byType: {}, seatWins: {}, score: 0, cities: 0, units: 0, pop: 0, eliminated: 0, masterpiece: 0, heroes: 0, capitalLost: 0 };
+  const types = {}, turns = [], seatWins = {}, cardsCount = { battles: 0, conquests: 0, razed: 0, seaMonsters: 0, volcano: 0 };
+  const t0 = Date.now();
+  for (let i = 0; i < games; i++) {
+    const r = rng(7919 * (i + 1));
+    const order = base.slice(); for (let k = order.length - 1; k > 0; k--) { const j = Math.floor(r() * (k + 1)); [order[k], order[j]] = [order[j], order[k]]; }
+    const g = new E.Game({ seed: 100000 + i, players: order.map(c => ({ civ: c })), lastPickBonus: order.length - 1 }, io);
+    let guard = 0;
+    while (g.s.winner == null && guard++ < 10000) {
+      await g.beginTurn(); if (g.s.winner != null) break;
+      await AI.act(g); if (g.s.winner != null) break;
+      await g.endTurn();
+    }
+    const s = g.s, w = s.players[s.winner];
+    const vt = victoryType(s.winReason);
+    types[vt] = (types[vt] || 0) + 1;
+    turns.push(Math.min(s.turn, 50));
+    seatWins[s.winner + 1] = (seatWins[s.winner + 1] || 0) + 1;
+    for (const p of s.players) {
+      const cs = civStats[p.civ]; cs.games++;
+      cs.score += g.score(p.id); cs.cities += g.citiesOf(p.id).length; cs.units += g.totalUnits(p.id);
+      cs.pop += g.citiesOf(p.id).reduce((t, c) => t + c.pop, 0);
+      if (!p.alive) cs.eliminated++;
+      if (p.masterpiece != null && p.masterpiece >= 0) cs.masterpiece++;
+      cs.heroes += p.heroes.length;
+      const capNode = E.MAP.nodes.find(n => n.capital === p.civ).id;
+      if (!s.cities[capNode] || s.cities[capNode].owner !== p.id) cs.capitalLost++;
+    }
+    const cw = civStats[w.civ]; cw.wins++; cw.byType[vt] = (cw.byType[vt] || 0) + 1; cw.seatWins[s.winner + 1] = (cw.seatWins[s.winner + 1] || 0) + 1;
+    for (const l of s.log) {
+      if (/^Battle at/.test(l.m)) cardsCount.battles++;
+      if (/ takes .* from /.test(l.m)) cardsCount.conquests++;
+      if (/sacks/.test(l.m)) cardsCount.razed++;
+      if (/Sea Monster destroys/.test(l.m)) cardsCount.seaMonsters++;
+      if (/destroyed by the volcano/.test(l.m)) cardsCount.volcano++;
+    }
+    if ((i + 1) % 100 === 0) process.stderr.write(`${i + 1} games, ${((Date.now() - t0) / 1000).toFixed(0)}s\n`);
+  }
+  turns.sort((a, b) => a - b);
+  console.log(JSON.stringify({ games, players: np, types, seatWins, avgTurn: turns.reduce((a, b) => a + b, 0) / games, medianTurn: turns[Math.floor(games / 2)], events: cardsCount, civStats }, null, 1));
+})().catch(e => { console.error(e); process.exit(1); });
