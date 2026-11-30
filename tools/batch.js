@@ -8,6 +8,9 @@ const AI = require(path.join(__dirname, '../game/ai.js'));
 const io = { choose: async (pid, req) => req.best };
 // Optional experiment: ROME_FREE=aqueduct node tools/batch.js ...
 if (process.env.ROME_FREE) E.RULES.CIVS.rome.freeBuilding = process.env.ROME_FREE;
+// GREECE_COLONY=2,3,3,3 sets Greece's Colonist cost (P,W,O,G); GREECE_MS=4,6,9,12 sets its Phalanx milestones.
+if (process.env.GREECE_COLONY) { const [P, W, O, G] = process.env.GREECE_COLONY.split(',').map(Number); E.RULES.CIVS.greece.costs.colony = { P, W, O, G }; }
+if (process.env.GREECE_MS) E.RULES.CIVS.greece.milestones.at = process.env.GREECE_MS.split(',').map(Number);
 const games = +process.argv[2] || 100, np = +process.argv[3] || 5, fourth = process.argv[4] || 'carthage';
 const base = np === 3 ? ['rome', 'greece', 'gaul'] : np === 4 ? ['rome', 'greece', 'gaul', fourth] : ['rome', 'greece', 'gaul', 'carthage', 'egypt'];
 
