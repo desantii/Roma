@@ -66,6 +66,9 @@
   // Civilizations listed here play an aggressive style (set via AI.aggressive, e.g. from tools/batch.js).
   const aggressive = new Set();
   const isAggro = (g, pid) => aggressive.has(g.P(pid).civ);
+  // Civilizations listed here focus on growing big cities: infrastructure early, few troops.
+  const growers = new Set();
+  const isGrower = (g, pid) => growers.has(g.P(pid).civ);
 
   async function military(g, pid) {
     const p = g.P(pid);
@@ -150,7 +153,8 @@
     const siteList = freeSites(g, pid), sites = siteList.length;
     const maxCol = civ.waterDouble ? 3 : 2;
     // Rome (cheap Aqueduct, Legions at 4 and 6): grow each city to 6 before it sends settlers.
-    const colonyPop = 4; // tested: making Rome wait until 6 slowed its expansion and lost more cities
+    const gr = isGrower(g, pid);
+    const colonyPop = gr ? 5 : 4; // tested: making Rome wait until 6 slowed its expansion and lost more cities
     for (const c of g.citiesOf(pid).sort((a, b) => b.pop - a.pop)) {
       for (let i = 0; i < 4; i++) {
         const grow = g.canGrowInfra(c);
@@ -165,12 +169,12 @@
         const boughtUnit = c.bought.some(b => b === 'inf' || b === 'elite');
         const ag = isAggro(g, pid);
         const early = g.s.turn < (ag ? 5 : 10);
-        const unitPop = ag ? 4 : 6;
+        const unitPop = ag ? 4 : gr ? 9 : 6;
         // an Aqueduct that costs 3+ Population waits until the home territory is settled
         const costlyAq = g.cost(pid, 'aqueduct').P >= 3 && sites > 0 && g.citiesOf(pid).length < 6;
         if (c.pop >= 5 && c.b.aqueduct < 1 && !costlyAq && affordable(g, c, 'aqueduct', false)) item = 'aqueduct';
-        else if (c.pop >= 10 && c.b.aqueduct < 2 && affordable(g, c, 'aqueduct', false)) item = 'aqueduct';
-        else if (c.pop >= 10 && !c.b.colosseum && affordable(g, c, 'colosseum', false)) item = 'colosseum';
+        else if (c.pop >= (gr ? 8 : 10) && c.b.aqueduct < 2 && affordable(g, c, 'aqueduct', false)) item = 'aqueduct';
+        else if (c.pop >= (gr ? 8 : 10) && !c.b.colosseum && affordable(g, c, 'colosseum', false)) item = 'colosseum';
         else if (threat > garrison && (!boughtUnit || threatNear(g, pid, c.id, 2) > garrison) && (c.pop >= 5 || threatNear(g, pid, c.id, 2) > garrison) && affordable(g, c, 'elite', false)) item = 'elite';
         else if (threat > garrison && (!boughtUnit || threatNear(g, pid, c.id, 2) > garrison) && (c.pop >= 4 || threatNear(g, pid, c.id, 2) > garrison) && affordable(g, c, 'inf', false)) item = 'inf';
         else if (capGuard && c.pop >= 3 && affordable(g, c, 'elite', false)) item = 'elite';
@@ -209,7 +213,7 @@
     }
   }
 
-  const AI = { act, aggressive };
+  const AI = { act, aggressive, growers };
   globalThis.ROMA_AI = AI;
   if (typeof module !== 'undefined') module.exports = AI;
 })();

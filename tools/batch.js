@@ -12,6 +12,8 @@ if (process.env.ROME_FREE) E.RULES.CIVS.rome.freeBuilding = process.env.ROME_FRE
 if (process.env.GREECE_COLONY) { const [P, W, O, G] = process.env.GREECE_COLONY.split(',').map(Number); E.RULES.CIVS.greece.costs.colony = { P, W, O, G }; }
 if (process.env.GREECE_MS) E.RULES.CIVS.greece.milestones.at = process.env.GREECE_MS.split(',').map(Number);
 // AGGRO=rome,gaul makes those civilizations play aggressively.
+// GROW=rome makes those civilizations focus on growing big cities.
+if (process.env.GROW) for (const c of process.env.GROW.split(',')) AI.growers.add(c);
 if (process.env.AGGRO) for (const c of process.env.AGGRO.split(',')) AI.aggressive.add(c);
 const games = +process.argv[2] || 100, np = +process.argv[3] || 5, fourth = process.argv[4] || 'carthage';
 const base = np === 3 ? ['rome', 'greece', 'gaul'] : np === 4 ? ['rome', 'greece', 'gaul', fourth] : ['rome', 'greece', 'gaul', 'carthage', 'egypt'];
@@ -40,6 +42,7 @@ function victoryType(reason) {
       await g.beginTurn(); if (g.s.winner != null) break;
       await AI.act(g); if (g.s.winner != null) break;
       await g.endTurn();
+      if (g.s.cur === 0 && g.s.turn % 10 === 0) for (const p of g.s.players) { const cs = civStats[p.civ]; cs.popAt = cs.popAt || {}; cs.popAt[g.s.turn] = (cs.popAt[g.s.turn] || 0) + g.citiesOf(p.id).reduce((t, c) => t + c.pop, 0); }
     }
     const s = g.s, w = s.players[s.winner];
     const vt = victoryType(s.winReason);
