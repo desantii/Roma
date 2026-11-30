@@ -90,14 +90,14 @@
       if (c.pop >= this.maxPop(c)) return false;
       if (this.growthRules(c).noInfra) return true;
       if (c.pop >= 10) return c.b.aqueduct >= 2 && c.b.colosseum >= 1;
-      if (c.pop >= 5) return c.b.aqueduct >= 1;
+      if (c.pop >= 5) return c.b.aqueduct >= 1 || !!this.growthRules(c).noAqueduct5;
       return true;
     }
     growthBlockReason(c) {
       if (c.pop >= this.maxPop(c)) return 'Maximum Population';
       if (this.growthRules(c).noInfra) return null;
       if (c.pop >= 10 && !(c.b.aqueduct >= 2 && c.b.colosseum >= 1)) return 'Needs 2 Aqueducts + 1 Colosseum';
-      if (c.pop >= 5 && c.b.aqueduct < 1) return 'Needs an Aqueduct';
+      if (c.pop >= 5 && c.pop < 10 && c.b.aqueduct < 1 && !this.growthRules(c).noAqueduct5) return 'Needs an Aqueduct';
       return null;
     }
 

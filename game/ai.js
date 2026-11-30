@@ -173,9 +173,9 @@
         // an Aqueduct that costs 3+ Population waits until the home territory is settled
         const costlyAq = g.cost(pid, 'aqueduct').P >= 3 && sites > 0 && g.citiesOf(pid).length < 6;
         const needInfra = !g.growthRules(c).noInfra;
-        if (needInfra && c.pop >= 5 && c.b.aqueduct < 1 && !costlyAq && affordable(g, c, 'aqueduct', false)) item = 'aqueduct';
-        else if (needInfra && c.pop >= (gr ? 8 : 10) && c.b.aqueduct < 2 && affordable(g, c, 'aqueduct', false)) item = 'aqueduct';
-        else if (needInfra && c.pop >= (gr ? 8 : 10) && !c.b.colosseum && affordable(g, c, 'colosseum', false)) item = 'colosseum';
+        if (needInfra && !g.growthRules(c).noAqueduct5 && c.pop >= 5 && c.b.aqueduct < 1 && !costlyAq && affordable(g, c, 'aqueduct', false)) item = 'aqueduct';
+        else if (needInfra && c.pop >= (gr || g.growthRules(c).noAqueduct5 ? 8 : 10) && c.b.aqueduct < 2 && affordable(g, c, 'aqueduct', false)) item = 'aqueduct';
+        else if (needInfra && c.pop >= (gr || g.growthRules(c).noAqueduct5 ? 8 : 10) && !c.b.colosseum && affordable(g, c, 'colosseum', false)) item = 'colosseum';
         else if (threat > garrison && (!boughtUnit || threatNear(g, pid, c.id, 2) > garrison) && (c.pop >= 5 || threatNear(g, pid, c.id, 2) > garrison) && affordable(g, c, 'elite', false)) item = 'elite';
         else if (threat > garrison && (!boughtUnit || threatNear(g, pid, c.id, 2) > garrison) && (c.pop >= 4 || threatNear(g, pid, c.id, 2) > garrison) && affordable(g, c, 'inf', false)) item = 'inf';
         else if (capGuard && c.pop >= 3 && affordable(g, c, 'elite', false)) item = 'elite';
