@@ -99,7 +99,8 @@ SEA|Narbo|Massilia|3|0
 SEA|Massilia|Genua|4|0
 SEA|Genua|Roma|4|0
 SEA|Aleria|Roma|3|0
-SEA|Roma|Caralis|4|0
+# Designer's change after simulation: the board shows 4; lengthened to 6 to slow Carthaginian landings near Roma.
+SEA|Roma|Caralis|6|0
 SEA|Roma|Neapolis|3|0
 SEA|Caralis|Carthago|3|0
 SEA|Carthago|Syracusae|5|0

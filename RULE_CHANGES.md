@@ -43,7 +43,11 @@ The digital game made these choices. Write them into the rulebook, or decide dif
 - **Gaul** "rewards ... road-building across the continent", but Gaul can't build roads. This contradiction was already in v1.3.
 - **Britannia** text says "free Infantry on every growth". Britannia isn't in the digital game and wasn't changed, but compare it with Gallia's new rule.
 
-## 4. Map (no change to the printed board)
+## 4. Map changes you decided
+
+- **Caralis – Roma sea route: 6 segments** (the board shows 4). This slows Carthaginian landings near Roma.
+
+## 5. Map (no change to the printed board)
 
 The digital map was read automatically from `ROMA_Map.pdf`. Seven route numbers on the Carthaginian
 coast were misread and have been fixed in the game; the printed board is correct. Twenty more were corrected from your
