@@ -324,7 +324,8 @@
       <div><h3>Buildings</h3><div class="sub">${bl.length ? bl.map(esc).join(' · ') : 'None yet'}</div></div>`;
     if (!mine) return html + armiesHereHtml(c.id);
     // production
-    if (g.s.phase === 'move') html += `<div class="sub">Production comes after movement. Press <b>To production</b> when your armies are done.</div>`;
+    if (g.s.phase === 'prod') html += passHtml();
+    if (g.s.phase === 'move') html += `<div class="sub">Production comes after movement. Press <b>To production</b> when your armies are done.</div>${passHtml()}`;
     else if (g.canProduce(c)) {
       const amt = g.prodAmount(c);
       if (!allocDraft || allocDraft.id !== c.id) allocDraft = { id: c.id, a: g.defaultAlloc(c) };
@@ -339,6 +340,11 @@
     if (g.s.phase === 'prod' && !c.mil && c.pop >= 2) html += `<button type="button" class="btn ghost" data-do="militarize" title="Converts all Population to Infantry, 2 to 1">Militarize (${Math.floor(c.pop / 2)} Infantry, Population → 0)</button>`;
     if (c.mil && !g.demobilizeWhyNot(c)) html += `<button type="button" class="btn" data-do="demob">Stand down the soldiers (restore Population)</button>`;
     return html + armiesHereHtml(c.id);
+  }
+  // One tap: every city that hasn't produced yet produces with the suggested split, nothing is bought, the turn ends.
+  function passHtml() {
+    const pending = g.citiesOf(g.s.cur).filter(c => g.canProduce(c)).length;
+    return `<div class="pass"><button type="button" class="btn" data-do="pass">Pass: grow cities and end turn</button><span class="sub">${pending ? `Your ${pending === 1 ? 'city produces' : pending + ' cities produce'} with the suggested split. ` : ''}Buying is optional.</span></div>`;
   }
   function armiesHereHtml(n) {
     const here = g.s.armies.filter(a => a.pos.n === n); if (!here.length) return '';
@@ -389,6 +395,7 @@
     const mp = p.masterpiece != null ? (p.masterpiece >= 0 ? `Built in ${esc(g.nodeName(p.masterpiece))}` : 'Lost') : `Not built (pooled cost ${['P', 'W', 'O', 'G'].map(k => RULES.MASTERPIECE_COST[k] + k).join(' ')})`;
     return `<div><h3>${esc(p.name)}</h3><h2>Your empire</h2></div>
       <div class="row"><span class="chip">Prayer tokens: ${p.prayers}</span><span class="chip">Score ${g.score(pid)}</span>${p.effects.haste ? `<span class="chip good">Haste ${p.effects.haste}</span>` : ''}${p.effects.mud ? `<span class="chip bad">Mud ${p.effects.mud}</span>` : ''}${g.s.paxUntil >= g.s.turn ? '<span class="chip warn">Pax Deorum</span>' : ''}</div>
+      ${passHtml()}
       ${g.s.phase === 'prod' ? `<button type="button" class="btn ghost" data-do="produceAll">Produce in all cities (suggested split)</button>` : ''}
       <div class="list">${cities.map(c => `<button type="button" class="item" data-sel-city="${c.id}"><span class="swatch" style="background:${CIVS[p.civ].color};border-color:var(--rule)"></span><span><b>${esc(g.nodeName(c.id))}</b> · Pop ${c.pop}<br><span class="sub">W${c.silo.W} O${c.silo.O} G${c.silo.G}${g.growthBlockReason(c) ? ' · ' + esc(g.growthBlockReason(c)) : ''}</span></span><span class="chip ${c.produced ? 'good' : ''}">${c.produced ? 'done' : g.canProduce(c) ? 'to produce' : 'idle'}</span></button>`).join('')}</div>
       <div><h3>Armies</h3><div class="list">${g.armiesOf(pid).map(armyItem).join('') || '<span class="sub">None</span>'}</div></div>
@@ -438,7 +445,7 @@
     if (g.s.winner != null) { b.textContent = 'Game over'; b.disabled = true; }
     else if (!p.human || busy) { b.textContent = p.human ? 'Resolving…' : 'Computer playing…'; b.disabled = true; }
     else if (g.s.phase === 'move') { b.textContent = 'To production →'; b.disabled = false; }
-    else { b.textContent = 'End turn'; b.disabled = false; }
+    else { b.textContent = 'End turn (grow, no buying)'; b.disabled = false; }
     $('speedBtn').textContent = prefs.speed === 'fast' ? 'Computer: fast' : 'Computer: watch';
     const hint = $('hint');
     const a = myArmySelected();
@@ -457,6 +464,7 @@
     if (d === 'inc' || d === 'dec') { const k = b.dataset.k, amt = g.prodAmount(c), used = RES.reduce((t, x) => t + allocDraft.a[x], 0); if (d === 'inc' && used < amt) allocDraft.a[k]++; if (d === 'dec' && allocDraft.a[k] > 0) allocDraft.a[k]--; renderPane(); return; }
     if (d === 'produce') return act(async () => { const r = g.produce(c, allocDraft.a); allocDraft = null; toast(r && r.grew ? `${g.nodeName(c.id)} grows to ${c.pop}.` : `${g.nodeName(c.id)} produced.`); });
     if (d === 'produceAll') return act(async () => { for (const x of g.citiesOf(g.s.cur)) if (g.canProduce(x)) g.produce(x); });
+    if (d === 'pass') { if (g.s.phase === 'move') g.startProduction(); return endTurnNow(); }
     if (d === 'buy') return act(async () => { await g.buy(c, b.dataset.item); });
     if (d === 'militarize') return act(async () => { const ok = await modal(`<h2>Militarize ${esc(g.nodeName(c.id))}?</h2><p>All ${c.pop} Population become ${Math.floor(c.pop / 2)} Infantry. The city stops producing. If no Infantry return within 10 turns, the city is destroyed.</p><div class="row"><button class="btn ghost" type="button" data-v="false">Keep the city as it is</button><button class="btn" type="button" data-v="true">Militarize</button></div>`); if (ok) g.militarize(c); });
     if (d === 'demob') return act(async () => g.demobilize(c));
@@ -467,12 +475,16 @@
     if (d === 'newgame') return modal(`<h2>Abandon this game?</h2><p>The saved game will be deleted.</p><div class="row"><button class="btn ghost" type="button" data-v="false">Keep playing</button><button class="btn" type="button" data-v="true">Abandon</button></div>`).then(ok => { if (ok) { store.del(SAVE_KEY); location.reload(); } });
   });
   $('tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; tab = b.dataset.tab; renderPane(); });
+  function endTurnNow() {
+    if (busy || !g || !g.cur.human || !endTurnResolve) return;
+    const pending = g.citiesOf(g.s.cur).filter(c => g.canProduce(c)).length;
+    if (pending) toast(`${pending} cit${pending > 1 ? 'ies' : 'y'} produced with the suggested split.`);
+    endTurnResolve(); endTurnResolve = null;
+  }
   $('phaseBtn').addEventListener('click', () => {
     if (busy || !g || !g.cur.human) return;
     if (g.s.phase === 'move') { g.startProduction(); allocDraft = null; if (sel && sel.type === 'army') { const cap = g.capitalOf(g.s.cur); if (cap) sel = { type: 'city', id: cap.id }; } render(); return; }
-    const pending = g.citiesOf(g.s.cur).filter(c => g.canProduce(c)).length;
-    if (pending) toast(`${pending} cit${pending > 1 ? 'ies' : 'y'} produced with the suggested split.`);
-    endTurnResolve && endTurnResolve(); endTurnResolve = null;
+    endTurnNow();
   });
   $('speedBtn').addEventListener('click', () => { prefs.speed = prefs.speed === 'fast' ? 'watch' : 'fast'; store.set(PREF_KEY, prefs); renderBar(); });
 
