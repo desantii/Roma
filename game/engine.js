@@ -627,7 +627,7 @@
         const need = s.players.length === 3 ? 2 : 3;
         if (caps >= need) return this.win(p.id, `Conquest Victory: ${p.name} holds ${caps} enemy capitals.`);
         const units = this.totalUnits(p.id);
-        if (units >= 50 && opp.every(o => units > 2 * this.totalUnits(o.id))) return this.win(p.id, `Overwhelming Force: ${p.name} fields ${units} units.`);
+        if (units >= 50 && this.citiesOf(p.id).length >= 10 && opp.every(o => units > 2 * this.totalUnits(o.id))) return this.win(p.id, `Overwhelming Force: ${p.name} fields ${units} units across ${this.citiesOf(p.id).length} cities.`);
         const mine = this.citiesOf(p.id).length;
         if (mine >= 15 && opp.every(o => mine > 2 * this.citiesOf(o.id).length)) return this.win(p.id, `Pax Mediterranea: ${p.name} controls ${mine} cities, more than double every rival.`);
         if (mine >= 15 && mine * 3 >= totalCities * 2) return this.win(p.id, `Pax Mediterranea: ${p.name} controls two-thirds of all cities.`);

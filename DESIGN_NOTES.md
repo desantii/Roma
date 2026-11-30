@@ -10,6 +10,7 @@ easy to change; tell Claude which ones you want different.
 | Topic | What the game does | Where to change it |
 |---|---|---|
 | Masterpiece cost | **4 Population + 8 Wine + 8 Oil + 8 Grain**, resources pooled from any of your cities. The sources give no cost. | `MASTERPIECE_COST` in `game/rules.js` |
+| Overwhelming Force | Also requires controlling **at least 10 cities** (designer's change after simulation). Gallia's long routes and lack of roads now slow its path to this victory. | `checkVictory` in `game/engine.js` |
 | Pax Mediterranea | Both conditions need at least **15 cities**. Read literally, "more than double every opponent's cities" ends the game on turn ~10 the moment one player founds a third city. | `checkVictory` in `game/engine.js` |
 | Growth per turn | A city grows at most **once per turn**. The full WOG set is not consumed, so without this limit it would grow without end. | `produce` in `game/engine.js` |
 | Maximum Population | **12**, the last row of the growth table and the last milestone. | `MAX_POP` in `game/rules.js` |
@@ -69,10 +70,18 @@ Carthago Nova–Gades, Rhodus–Alexandria, Massilia–Palma, Byzantium–Sinope
 
 ## Balance observations from computer-only test games
 
-`node tools/sim.js 10 5` plays all-computer games. In early runs:
+`node tools/batch.js 1000 5` plays 1000 computer-only games and prints statistics. Win rates after the
+10-city rule for Overwhelming Force, the corrected Carthaginian routes, and computer players that buy
+Ports for long sea routes:
 
-- **Greece** won most games on points. It has the most home sites (22) and the cheapest Colonist (2/2/2/2).
-- **Gallia**'s free Infantry on every growth past Population 2 snowballs. It often reaches Overwhelming Force around turn 25–35 in 3-player games.
-- **Roma** has many home sites but a slow capital start. It does better once it builds roads and Aqueducts.
+| Players | Grecia | Gallia | Roma | Carthago | Aegyptus | Games to turn 50 |
+|---|---|---|---|---|---|---|
+| 3 | 49.5% | 49.3% | 1.2% | – | – | 61% |
+| 4 + Carthago | 61.2% | 33.6% | 0.0% | 5.2% | – | 88% |
+| 4 + Aegyptus | 42.0% | 50.0% | 2.4% | – | 5.6% | 65% |
+| 5 | 54.5% | 35.9% | 0.1% | 3.7% | 5.8% | 93% |
 
-These results come from a simple computer opponent, so treat them as hints, not verdicts.
+- Gallia's free Infantry still pile up (about 300 units by turn 50). Each unit scores a point, so Gallia
+  now wins on The Long Road instead of Overwhelming Force.
+- Roma loses its capital more than any other nation and rarely wins.
+- These results come from a simple computer opponent, so treat them as hints, not verdicts.

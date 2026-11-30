@@ -413,7 +413,7 @@
       <div><h3>Ways to win</h3><ul class="sub" style="margin:0;padding-left:18px">
         <li><b>The Long Road:</b> highest score after turn ${RULES.TURN_LIMIT}. Infantry 1, Elite and heroes 2, each city 10 plus its Population.</li>
         <li><b>Conquest:</b> hold ${g.s.players.length === 3 ? 2 : 3} enemy capitals.</li>
-        <li><b>Overwhelming Force:</b> more than double every rival's units, at least 50.</li>
+        <li><b>Overwhelming Force:</b> more than double every rival's units, with at least 50 units and at least 10 cities.</li>
         <li><b>Pax Mediterranea:</b> at least 15 cities and more than double every rival, or two-thirds of all cities.</li>
         <li><b>Master of Knowledge:</b> control 3 Masterpieces, including your own.</li></ul></div>
       <button type="button" class="btn ghost" data-do="newgame">Abandon and start a new game</button>`;

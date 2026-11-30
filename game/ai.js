@@ -114,11 +114,17 @@
     return RES.every(k => c.silo[k] - cost[k] >= 1);
   }
 
+  // A Port is worth it when one of the city's long (5+) sea routes lands near an open site.
+  function usefulPort(g, pid, c, sites) {
+    if (c.b.port) return false;
+    return E.adj[c.id].some(r => r.sea && r.len >= 5 && sites.some(n => DIST[E.other(r, c.id)][n.id] <= 6));
+  }
   async function purchases(g, pid) {
     const p = g.P(pid), civ = g.civ(pid);
     let colonistsBought = 0;
     const colonistsNow = () => g.armiesOf(pid).reduce((t, a) => t + a.u.col, 0);
-    const sites = freeSites(g, pid).length;
+    const siteList = freeSites(g, pid), sites = siteList.length;
+    const maxCol = civ.waterDouble ? 3 : 2;
     for (const c of g.citiesOf(pid).sort((a, b) => b.pop - a.pop)) {
       for (let i = 0; i < 4; i++) {
         const grow = g.canGrowInfra(c);
@@ -128,13 +134,16 @@
         let item = null;
         const boughtUnit = c.bought.some(b => b === 'inf' || b === 'elite');
         const early = g.s.turn < 10;
-        if (c.pop >= 5 && c.b.aqueduct < 1 && affordable(g, c, 'aqueduct', false)) item = 'aqueduct';
+        // an Aqueduct that costs 3+ Population waits until the home territory is settled
+        const costlyAq = g.cost(pid, 'aqueduct').P >= 3 && sites > 0 && g.citiesOf(pid).length < 6;
+        if (c.pop >= 5 && c.b.aqueduct < 1 && !costlyAq && affordable(g, c, 'aqueduct', false)) item = 'aqueduct';
         else if (c.pop >= 10 && c.b.aqueduct < 2 && affordable(g, c, 'aqueduct', false)) item = 'aqueduct';
         else if (c.pop >= 10 && !c.b.colosseum && affordable(g, c, 'colosseum', false)) item = 'colosseum';
         else if (threat > garrison && affordable(g, c, 'elite', false)) item = 'elite';
         else if (threat > garrison && affordable(g, c, 'inf', false)) item = 'inf';
         else if (p.masterpiece == null && g.s.turn >= 12 && !g.whyNot(c, 'masterpiece')) item = 'masterpiece';
-        else if (sites > colonistsNow() && colonistsNow() < 2 && c.pop >= 4 && g.citiesOf(pid).length < 14 && affordable(g, c, 'colony', grow)) { item = 'colony'; }
+        else if (civ.waterDouble && c.pop >= 3 && usefulPort(g, pid, c, siteList) && affordable(g, c, 'port', false)) item = 'port';
+        else if (sites > colonistsNow() && colonistsNow() < maxCol && c.pop >= 4 && g.citiesOf(pid).length < 14 && affordable(g, c, 'colony', grow)) { item = 'colony'; }
         else if (c.capitalOf === p.civ && c.pop >= 6 && !c.b.walls && g.s.turn >= 15 && affordable(g, c, 'walls', grow)) item = 'walls';
         else if (civ.waterDouble && c.pop >= 4 && !g.citiesOf(pid).some(x => x.b.port) && affordable(g, c, 'port', grow)) item = 'port';
         else if (!boughtUnit && !early && (c.pop >= 6 || !grow) && affordable(g, c, 'elite', grow)) item = 'elite';
