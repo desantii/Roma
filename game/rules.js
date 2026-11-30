@@ -27,7 +27,7 @@
       milestones: { at: [3, 6, 9, 12], unit: 'elite' },
       greekRoads: true,
       costs: {
-        colony: C(2, 2, 2, 2), road: C(0, 2, 2, 2), aqueduct: C(3, 3, 3, 3), colosseum: C(4, 4, 4, 4),
+        colony: C(2, 3, 3, 3) /* was 2/2/2/2 before simulation */, road: C(0, 2, 2, 2), aqueduct: C(3, 3, 3, 3), colosseum: C(4, 4, 4, 4),
         port: C(2, 3, 1, 1), walls: C(4, 4, 3, 3), inf: C(1, 2, 1, 2), elite: C(2, 3, 1, 2),
       },
       heroes: [
