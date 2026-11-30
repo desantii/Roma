@@ -40,37 +40,22 @@ easy to change; tell Claude which ones you want different.
 straight from `ROMA_Map.pdf`. Each nation's territory comes from the map colours (Hispania counts as
 Carthage, since it is the same purple), and Sea Peril routes come from the sea-monster icons.
 
-These routes had no readable number, so their length was estimated from distance on the map.
-Please check them against your board (the seven Carthaginian routes fixed by hand are no longer estimates: Cirta–Portus Magnus, both Carthago–Girba routes, Carthago Nova–Valentia sea and Carthago Nova–Gades):
+Route numbers were corrected by hand where the automatic reading was wrong or missing (see `OVERRIDES` in
+`tools/make_mapdata.py`), using `ROMA_Map.pdf` and the designer's close-ups of a newer map version.
+These 8 routes are still estimates:
 
-- Narona – Dyrrhachium (land): 6
-- Thessalonice – Aegean junction (sea): 5
-- Thessalonice – Byzantium (land): 10
-- Nicaea – Byzantium (land): 1
-- Nicaea – Attalia (land): 8
-- Antiochia – Attalia (sea): 8
 - Cyrene – Paraetonium (land): 2
 - Cyrene – Berenice (sea): 1
 - Cyrene – Syracusae (sea): 4
-- Carthago – Girba (land): 2
-- Carthago – Girba (sea): 6
-- Cirta – Portus Magnus (land): 3
 - Paraetonium – Alexandria (land): 3
 - Berenice – Leptis Magna (sea): 3
 - Leptis Magna – Girba (sea): 2
-- Genua – Massilia (land): 2
-- Caralis – Massilia (sea): 4
-- Carthago Nova – Valentia (sea): 2
-- Carthago Nova – Gades (sea): 6
-- Rhodus – Miletus (sea): 2
-- Rhodus – Attalia (sea): 2
-- Pergamun – Ephesus (sea): 1
-- Narbo – Massilia (sea): 1
 - Byzantium – Aegean junction (sea): 2
 - Aegean junction – Aegean junction (sea): 1
 
-Sea Peril routes found: Cyrene–Syracusae, Salamis–Alexandria, Salamis–Rhodus, Caralis–Massilia,
-Carthago Nova–Gades, Rhodus–Alexandria, Massilia–Palma, Byzantium–Sinope.
+Sea Peril routes: Cyrene–Syracusae, Salamis–Alexandria, Salamis–Rhodus, Caralis–Massilia, Carthago Nova–Gades,
+Rhodus–Alexandria, Massilia–Palma, Byzantium–Sinope, Utica–Portus Magnus, Attalia–Antiochia (sea), and the
+Thessalonice, Demetria and Athenae lanes into the Aegean.
 
 ## Balance observations from computer-only test games
 
