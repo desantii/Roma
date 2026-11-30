@@ -12,6 +12,7 @@ They come from computer-simulated playtests (see `DESIGN_NOTES.md`).
 | 3 | Roma card, Nation Stats | Free **Colosseum** in Capital | Free **Aqueduct** in Capital |
 | 4 | Roma card (new ability), Rulebook 3.4 | Pop 5 → 6 needs 1 Aqueduct; growth at Pop 8+ consumes 3 extra resources | **Roman Engineering:** Roman cities need **no Aqueduct to grow past Population 5**, and growth at Population 8+ **does not consume the 3 extra resources**. Pop 10 → 11 still needs 2 Aqueducts + 1 Colosseum. |
 | 5 | Grecia card, Nation Stats | Colony 2P 2W 2O 2G | Colony **2P 3W 3O 3G** |
+| 6 | Grecia card, Nation Stats | Grow to 3, 6, 9 or 12: gain one free Phalanx | Grow to **4, 8 or 12**: gain one free Phalanx |
 
 ## 2. Rules the manual doesn't settle
 

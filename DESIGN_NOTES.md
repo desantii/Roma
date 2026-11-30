@@ -11,6 +11,7 @@ easy to change; tell Claude which ones you want different.
 |---|---|---|
 | Masterpiece cost | **4 Population + 8 Wine + 8 Oil + 8 Grain**, resources pooled from any of your cities. The sources give no cost. | `MASTERPIECE_COST` in `game/rules.js` |
 | Overwhelming Force | Also requires controlling **at least 10 cities** (designer's change after simulation). Gallia's long routes and lack of roads now slow its path to this victory. | `checkVictory` in `game/engine.js` |
+| Grecia milestones | Free Phalanx at Population **4, 8 and 12** (was 3, 6, 9, 12), designer's change after simulation. | `CIVS.greece.milestones` in `game/rules.js` |
 | Grecia Colonist | Costs **2 Population + 3/3/3**, like the others (was 2/2/2/2), designer's change after simulation. | `CIVS.greece.costs.colony` in `game/rules.js` |
 | Roma free building | **Free Aqueduct** in the capital instead of a free Colosseum (designer's change after simulation). | `CIVS.rome.freeBuilding` in `game/rules.js` |
 | Roma growth | Roman cities need **no Aqueduct to grow past 5**; growing past 10 still needs 2 Aqueducts + 1 Colosseum. Growth from Population 8 costs **no extra resources**. Maximum stays 12. (Designer's change after simulation.) | `CIVS.rome.growth` in `game/rules.js` |
@@ -51,16 +52,15 @@ Caralis–Massilia, Carthago Nova–Gades, Rhodus–Alexandria, Massilia–Palma
 ## Balance observations from computer-only test games
 
 `node tools/batch.js 1000 5` plays 1000 computer-only games and prints statistics. Win rates with the
-current rules, the corrected map and the current computer players:
+current rules (including Caralis–Roma at 6 and Phalanx milestones at 4, 8, 12) and computer players:
 
 | Players | Grecia | Gallia | Aegyptus | Carthago | Roma |
 |---|---|---|---|---|---|
-| 3 | 49.9% | 24.1% | – | – | 26.0% |
-| 4 + Carthago | 62.0% | 23.2% | – | 13.4% | 1.4% |
-| 4 + Aegyptus | 18.4% | 31.2% | 19.0% | – | 31.4% |
-| 5 | 38.8% | 32.4% | 12.2% | 12.3% | 4.3% |
+| 3 | 29.5% | 31.0% | – | – | 39.5% |
+| 4 + Carthago | 40.4% | 26.8% | – | 29.4% | 3.4% |
+| 4 + Aegyptus | 10.2% | 34.4% | 20.2% | – | 35.2% |
+| 5 | 20.3% | 32.4% | 15.0% | 21.7% | 10.6% |
 
-- Whenever Carthago plays, Roma loses its capital in about half of games. Carthaginian fleets reach Roma
-  by sea via Caralis (3 + 4 segments at double speed), and the longer Libyan coast (Leptis Magna –
-  Berenice 9 by land, 6 by sea) turns Carthago toward Italy instead of east.
+- Gallia now leads or ties in most setups, largely through its free Infantry.
+- Roma still struggles whenever Carthago is in the game.
 - These results come from a simple computer opponent, so treat them as hints, not verdicts.
