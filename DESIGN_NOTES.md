@@ -13,7 +13,7 @@ easy to change; tell Claude which ones you want different.
 | Overwhelming Force | Also requires controlling **at least 10 cities** (designer's change after simulation). Gallia's long routes and lack of roads now slow its path to this victory. | `checkVictory` in `game/engine.js` |
 | Grecia Colonist | Costs **2 Population + 3/3/3**, like the others (was 2/2/2/2), designer's change after simulation. | `CIVS.greece.costs.colony` in `game/rules.js` |
 | Roma free building | **Free Aqueduct** in the capital instead of a free Colosseum (designer's change after simulation). | `CIVS.rome.freeBuilding` in `game/rules.js` |
-| Roma growth | Roman cities grow **without Aqueducts or a Colosseum**, and growth from Population 8 costs **no extra resources** (designer's change after simulation). Maximum stays 12. | `CIVS.rome.growth` in `game/rules.js` |
+| Roma growth | Roman cities need **no Aqueduct to grow past 5**; growing past 10 still needs 2 Aqueducts + 1 Colosseum. Growth from Population 8 costs **no extra resources**. Maximum stays 12. (Designer's change after simulation.) | `CIVS.rome.growth` in `game/rules.js` |
 | Gallia milestone | Free Infantry every time any city grows **past Population 3** (was 2), designer's change after simulation. | `CIVS.gaul.milestones` in `game/rules.js` |
 | Pax Mediterranea | Both conditions need at least **15 cities**. Read literally, "more than double every opponent's cities" ends the game on turn ~10 the moment one player founds a third city. | `checkVictory` in `game/engine.js` |
 | Growth per turn | A city grows at most **once per turn**. The full WOG set is not consumed, so without this limit it would grow without end. | `produce` in `game/engine.js` |
@@ -40,8 +40,8 @@ easy to change; tell Claude which ones you want different.
 straight from `ROMA_Map.pdf`. Each nation's territory comes from the map colours (Hispania counts as
 Carthage, since it is the same purple), and Sea Peril routes come from the sea-monster icons.
 
-These **25 routes had no readable number**, so their length was estimated from distance on the map.
-Please check them against your board:
+These routes had no readable number, so their length was estimated from distance on the map.
+Please check them against your board (the seven Carthaginian routes fixed by hand are no longer estimates: Cirta–Portus Magnus, both Carthago–Girba routes, Carthago Nova–Valentia sea and Carthago Nova–Gades):
 
 - Narona – Dyrrhachium (land): 6
 - Thessalonice – Aegean junction (sea): 5
@@ -74,18 +74,17 @@ Carthago Nova–Gades, Rhodus–Alexandria, Massilia–Palma, Byzantium–Sinope
 
 ## Balance observations from computer-only test games
 
-`node tools/batch.js 1000 5` plays 1000 computer-only games and prints statistics. `AGGRO=rome` makes a
-nation's computer player attack early and often. Latest win rates with the current rules (Overwhelming
-Force needs 10 cities, Gallia's free Infantry from growth past 3, Roma's free Aqueduct, Grecia's Colonist
-at 2/3/3/3) and the current computer players, which guard their capital and call off hopeless attacks:
+`node tools/batch.js 1000 5` plays 1000 computer-only games and prints statistics. Win rates with the
+current rules and computer players:
 
 | Players | Grecia | Gallia | Aegyptus | Carthago | Roma |
 |---|---|---|---|---|---|
-| 3 | 52.1% | 20.5% | – | – | 27.4% |
-| 5 | 35.2% | 18.5% | 24.1% | 11.9% | 10.3% |
+| 3 | 50.6% | 19.7% | – | – | 29.7% |
+| 4 + Carthago | 62.8% | 12.4% | – | 17.8% | 7.0% |
+| 4 + Aegyptus | 18.8% | 25.6% | 24.8% | – | 30.8% |
+| 5 | 32.0% | 18.0% | 26.0% | 9.3% | 14.7% |
 
-- An aggressive Roma wins far less (0.3% at 5 players, 3% at 3 players). Attacks march at 1 segment per
-  turn, so defenders see them coming and buy units, defenders win ties, and Walls and Phalanxes add to
-  defence. Two out of three Roman attacks fail.
-- Roma still loses its capital in about 1 in 4 five-player games, mostly to Carthago crossing from Sardinia and Sicily.
+- In the 4-player game with Carthago, Roma loses its capital in about a third of games, mostly to
+  Carthaginian landings from Sardinia and Sicily, and Grecia grows unopposed.
+- Attacking is weak under these rules: an aggressive Roma won far less than a cautious one.
 - These results come from a simple computer opponent, so treat them as hints, not verdicts.
