@@ -3,6 +3,16 @@
 const path = require('path');
 require(path.join(__dirname, '../game/mapdata.js'));
 require(path.join(__dirname, '../game/rules.js'));
+// ROUTE_PATCH="Caralis|Roma|sea|6|1" changes one route (len, peril) before the engine builds distances.
+if (process.env.ROUTE_PATCH) {
+  const M = globalThis.ROMA_MAP; const nm = n => M.nodes[n].name;
+  for (const spec of process.env.ROUTE_PATCH.split(';')) {
+    const [x, y, kind, len, peril] = spec.split('|');
+    const r = M.routes.find(r => r.sea === (kind === 'sea') && [nm(r.a), nm(r.b)].sort().join() === [x, y].sort().join());
+    if (!r) throw new Error('No route ' + spec);
+    r.len = +len; r.peril = peril === '1';
+  }
+}
 const E = require(path.join(__dirname, '../game/engine.js'));
 const AI = require(path.join(__dirname, '../game/ai.js'));
 const io = { choose: async (pid, req) => req.best };
