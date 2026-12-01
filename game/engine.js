@@ -304,6 +304,8 @@
       if (a.winds === r.id) return true;
       if (r.sea && civ.waterDouble) return true;
       if (!r.sea && this.roadFull(r)) return true;
+      // Optional: civ.fastColonists gives a group made only of Colonists double movement.
+      if (civ.fastColonists && a.u.col > 0 && a.u.inf === 0 && a.u.elite === 0 && !a.heroes.length) return true;
       if (civ.elite.bonus === 'doublemove' && a.u.elite > 0 && a.u.inf === 0 && a.u.col === 0) return true;
       return false;
     }

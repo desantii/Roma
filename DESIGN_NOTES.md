@@ -10,7 +10,6 @@ easy to change; tell Claude which ones you want different.
 | Topic | What the game does | Where to change it |
 |---|---|---|
 | Gallia Colonist | Costs **2 Population + 3/3/3** (was 3P), designer's change after simulation. | `CIVS.gaul.costs.colony` in `game/rules.js` |
-| Gallia expansion | May found cities outside its territory after **3** home cities (rulebook: 5), designer's change after simulation. | `CIVS.gaul.expandAfter` in `game/rules.js` |
 | Roma free building | **Free Aqueduct** in the capital instead of a free Colosseum, designer's change after simulation. | `CIVS.rome.freeBuilding` in `game/rules.js` |
 | Grecia Colonist | Costs **2 Population + 3/3/3**, like the others (was 2/2/2/2), designer's change after simulation. | `CIVS.greece.costs.colony` in `game/rules.js` |
 | Grecia milestones | Free Phalanx at Population **4, 8 and 12** (was 3, 6, 9, 12), designer's change after simulation. | `CIVS.greece.milestones` in `game/rules.js` |
