@@ -17,6 +17,7 @@ easy to change; tell Claude which ones you want different.
 | Syracusae – Sparta | New 6-segment sea route added by the designer (not on the printed board). | `ADDED` in `tools/make_mapdata.py` |
 | Carthaginian sea routes | Added sea routes Cirta – Carthago Nova (8), Utica – Cirta (3) and Cirta – Portus Magnus (5); Carthago – Caralis lengthened to 5 (board 3). Designer's changes. | `ADDED` in `tools/make_mapdata.py` |
 | Roma free building | **Free Aqueduct** in the capital instead of a free Colosseum, designer's change after simulation. | `CIVS.rome.freeBuilding` in `game/rules.js` |
+| Grecia Aqueduct | Costs **4P 4/4/4** (was 3/3/3/3), designer's change after simulation. | `CIVS.greece.costs.aqueduct` in `game/rules.js` |
 | Grecia Colonist | Costs **2 Population + 3/3/3**, like the others (was 2/2/2/2), designer's change after simulation. | `CIVS.greece.costs.colony` in `game/rules.js` |
 | Grecia milestones | Free Phalanx at Population **4, 8 and 12** (was 3, 6, 9, 12), designer's change after simulation. | `CIVS.greece.milestones` in `game/rules.js` |
 | Free milestone units | Each Population level gives its free unit **once per city**, for every nation (Rulebook 3.3), including Gallia's and Carthago's "every time a city grows past…" Infantry. | `milestone` in `game/engine.js` |
@@ -62,10 +63,10 @@ current computer players:
 
 | Players | Grecia | Gallia | Aegyptus | Carthago | Roma |
 |---|---|---|---|---|---|
-| 3 | 39.8% | 16.3% | – | – | 43.9% |
-| 4 + Carthago | 75.0% | 18.0% | – | 0.0% | 7.0% |
-| 4 + Aegyptus | 18.2% | 17.8% | 20.4% | – | 43.6% |
-| 5 | 40.4% | 17.5% | 29.9% | 0.1% | 12.1% |
+| 3 | 37.7% | 12.9% | – | – | 49.4% |
+| 4 + Carthago | 75.6% | 12.0% | – | 4.6% | 7.8% |
+| 4 + Aegyptus | 11.2% | 16.0% | 30.6% | – | 42.2% |
+| 5 | 36.5% | 11.3% | 35.7% | 4.5% | 12.0% |
 
 - Grecia dominates: most home sites, the cheapest Colonist (2/2/2/2), pre-built roads and early Phalanxes.
 - Gallia has the fewest home sites (10) and the costliest Colonist (3 Population); it averages about 11 cities.

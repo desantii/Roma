@@ -1,30 +1,51 @@
-# Notes for the ROMA manuals
+# Changes for the ROMA manuals
 
-The digital game now plays the **original rules** (Official Rulebook v1.9, Nation Stats 050826, civilization
-cards). Balance changes tested in simulation were rolled back on 1 December 2026 to start fresh; their results
-are summarized in `DESIGN_NOTES.md` and the git history.
+Everything that differs from Official Rulebook v1.9, Nation Stats 050826, the civilization cards and the printed
+board, as decided after the simulated playtests (see `DESIGN_NOTES.md`). Last updated 1 December 2026.
 
-## 1. Rule changes you decided
+## 1. Civilization cards and Nation Stats
 
-| # | Where | Old | New |
+| # | Civilization | Old | New |
 |---|---|---|---|
-| 1 | Grecia card, Nation Stats | Grow to 3, 6, 9 or 12: gain one free Phalanx | Grow to **4, 8 or 12**: gain one free Phalanx |
-| 2 | Grecia card, Nation Stats | Colony 2P 2W 2O 2G | Colony **2P 3W 3O 3G** |
-| 3 | Roma card, Nation Stats | Free **Colosseum** in Capital | Free **Aqueduct** in Capital |
-| 4 | Gallia card, Nation Stats | Colony 3P 3W 3O 3G | Colony **2P 3W 3O 3G** |
-| 5 | Gallia card (new ability) | – | **Swift Settlers:** a Colonist moving on its own (no other units) moves 2 segments per turn on routes with both ends inside Gallia |
-| 6 | Rulebook 5.3 Overwhelming Force, Quick Reference, Strategy Guide | 50+ units and more than double every opponent's units | Same, **and control at least 10 cities** |
-| 7 | Carthago card, Nation Stats | Free Port in Capital | Free Port in Capital **and in every coastal city it founds** |
-| 8 | Carthago card, Nation Stats | Aqueduct 4P 4W 4O 4G | Aqueduct **3P 3W 3O 3G** |
-| 9 | Carthago card | Free Infantry every time any city grows past Population 4 | Free Infantry when any city reaches Population **3** or more (once per city per level) |
+| 1 | **Roma** | Free **Colosseum** in Capital | Free **Aqueduct** in Capital |
+| 2 | **Grecia** | Grow to 3, 6, 9 or 12: gain one free Phalanx | Grow to **4, 8 or 12**: gain one free Phalanx |
+| 3 | **Grecia** | Colony 2P 2W 2O 2G | Colony **2P 3W 3O 3G** |
+| 4 | **Grecia** | Aqueduct 3P 3W 3O 3G | Aqueduct **4P 4W 4O 4G** |
+| 5 | **Gallia** | Colony 3P 3W 3O 3G | Colony **2P 3W 3O 3G** |
+| 6 | **Gallia** (new ability) | – | **Swift Settlers:** a Colonist moving on its own (no other units with it) moves 2 segments per turn on routes with both ends inside Gallia |
+| 7 | **Carthago** | Free Port in Capital | Free Port in Capital **and in every coastal city it founds** |
+| 8 | **Carthago** | Aqueduct 4P 4W 4O 4G | Aqueduct **3P 3W 3O 3G** |
+| 9 | **Carthago** | Gain one free Infantry every time any city grows past Population 4 | Gain one free Infantry when any city reaches Population **3** or more (once per city per level, see 2.1) |
 
-## 2. Rules the manual doesn't settle
+Aegyptus is unchanged.
 
-The digital game made these choices. Write them into the rulebook, or decide differently.
+## 2. Rulebook
+
+| # | Section | Old | New |
+|---|---|---|---|
+| 1 | 3.3 Population Milestones, and the Gallia and Carthago cards | "Each milestone may only be claimed once per city" (the Gallia and Carthago cards say "every time any city grows past…") | State that Gallia's and Carthago's free Infantry follow the same rule: **each Population level gives its free unit once per city**. Losing and regaining Population gives no new unit. |
+| 2 | 5.3 Overwhelming Force, Victory summary, Quick Strategy Guide | 50+ units and more than double every opponent's units | Same, **and control at least 10 cities** |
+
+## 3. Map (differs from the printed board)
+
+| # | Route | Board | New |
+|---|---|---|---|
+| 1 | Syracusae – Sparta (sea) | – | **New route, 6** |
+| 2 | Cirta – Carthago Nova (sea) | – | **New route, 8** |
+| 3 | Utica – Cirta (sea) | – (land route of 5 stays) | **New route, 3** |
+| 4 | Cirta – Portus Magnus (sea) | – (land route of 7 stays) | **New route, 5** |
+| 5 | Carthago – Caralis (sea) | 3 | **5** |
+
+With these sea routes Cirta becomes a coastal city. The other route numbers come from your printed board
+(`tools/board_routes.txt`). The only number not on the board is the stretch from the Hellespont to Byzantium,
+which the game counts as 2 segments; please print a number there.
+
+## 4. Gaps in the rulebook the game had to fill
+
+Write these into the rulebook, or decide differently and tell Claude.
 
 | Topic | What the game does |
 |---|---|
-| Free milestone units | Once per city per Population level for every nation (Rulebook 3.3). Gallia's and Carthago's cards say "every time any city grows past…", so add that the same once-per-city rule applies. |
 | Masterpiece cost | Not given anywhere. Game uses **4P 8W 8O 8G**, pooled from any of your cities. |
 | Pax Mediterranea | Both conditions need **at least 15 cities**. Without that, "more than double every opponent's cities" ends the game around turn 10 (3 cities against everyone's 1). |
 | Growth per turn | A city grows at most **once per turn** (the WOG set isn't consumed, so otherwise it never stops). |
@@ -41,19 +62,10 @@ The digital game made these choices. Write them into the rulebook, or decide dif
 | Pax Deorum | The "reposition up to 3 units" part isn't in the game. |
 | Draft | Snake draft replaced by a setup screen. The last seat still gets +1 basic resource. |
 
-## 3. Quick Strategy Guide v1.3
+## 5. Quick Strategy Guide v1.3
 
-- **Gaul** "rewards ... road-building across the continent", but Gaul can't build roads.
-
-## 4. Map
-
-**Route changes (differ from the printed board):**
-- Added: Syracusae – Sparta by sea, **6 segments**.
-- Added sea routes from Cirta (Cirta becomes a coastal city): Cirta – Carthago Nova **8**, Utica – Cirta **3**,
-  Cirta – Portus Magnus **5**. The land routes Utica – Cirta (5) and Cirta – Portus Magnus (7) stay as printed.
-- Carthago – Caralis by sea: **5** (board: 3).
-
-
-The digital map uses the route numbers on your printed board (`tools/board_routes.txt`); 132 of 167 routes
-were checked against your close-ups. The only estimate is the unnumbered stretch from the Hellespont to
-Byzantium (2 segments).
+- **Rome:** "Aqueduct before turn 10" no longer applies to Rome, which starts with one.
+- **Greece:** its early expansion is slower now (dearer Colonist and Aqueduct, fewer free Phalanxes).
+- **Gaul:** "rewards ... road-building across the continent", but Gaul can't build roads. Mention Swift Settlers instead.
+- **Carthage:** mention the free Port in every coastal city and the new sea routes from Cirta toward Hispania.
+- **Overwhelming Force:** add the 10-city requirement.
