@@ -9,6 +9,7 @@ easy to change; tell Claude which ones you want different.
 
 | Topic | What the game does | Where to change it |
 |---|---|---|
+| Grecia Colonist | Costs **2 Population + 3/3/3**, like the others (was 2/2/2/2), designer's change after simulation. | `CIVS.greece.costs.colony` in `game/rules.js` |
 | Grecia milestones | Free Phalanx at Population **4, 8 and 12** (was 3, 6, 9, 12), designer's change after simulation. | `CIVS.greece.milestones` in `game/rules.js` |
 | Free milestone units | Each Population level gives its free unit **once per city**, for every nation (Rulebook 3.3), including Gallia's and Carthago's "every time a city grows past…" Infantry. | `milestone` in `game/engine.js` |
 | Masterpiece cost | **4 Population + 8 Wine + 8 Oil + 8 Grain**, resources pooled from any of your cities. The sources give no cost. | `MASTERPIECE_COST` in `game/rules.js` |
@@ -53,10 +54,10 @@ current computer players:
 
 | Players | Grecia | Gallia | Aegyptus | Carthago | Roma |
 |---|---|---|---|---|---|
-| 3 | 94.7% | 0.0% | – | – | 5.3% |
-| 4 + Carthago | 99.6% | 0.2% | – | 0.0% | 0.2% |
-| 4 + Aegyptus | 64.0% | 0.0% | 26.6% | – | 9.4% |
-| 5 | 77.0% | 0.1% | 21.0% | 0.0% | 1.9% |
+| 3 | 82.3% | 0.3% | – | – | 17.4% |
+| 4 + Carthago | 97.0% | 0.4% | – | 0.2% | 2.4% |
+| 4 + Aegyptus | 41.0% | 0.2% | 39.0% | – | 19.8% |
+| 5 | 58.7% | 0.0% | 37.4% | 0.1% | 3.8% |
 
 - Grecia dominates: most home sites, the cheapest Colonist (2/2/2/2), pre-built roads and early Phalanxes.
 - Gallia has the fewest home sites (10) and the costliest Colonist (3 Population); it averages about 11 cities.

@@ -9,6 +9,7 @@ are summarized in `DESIGN_NOTES.md` and the git history.
 | # | Where | Old | New |
 |---|---|---|---|
 | 1 | Grecia card, Nation Stats | Grow to 3, 6, 9 or 12: gain one free Phalanx | Grow to **4, 8 or 12**: gain one free Phalanx |
+| 2 | Grecia card, Nation Stats | Colony 2P 2W 2O 2G | Colony **2P 3W 3O 3G** |
 
 ## 2. Rules the manual doesn't settle
 

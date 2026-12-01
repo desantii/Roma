@@ -21,6 +21,8 @@ if (process.env.ROME_FREE) E.RULES.CIVS.rome.freeBuilding = process.env.ROME_FRE
 // GAUL_PAST=2 / CARTH_PAST=3 set the Population a city must grow past for their free Infantry.
 if (process.env.GAUL_PAST) E.RULES.CIVS.gaul.milestones.growPast = +process.env.GAUL_PAST;
 if (process.env.CARTH_PAST) E.RULES.CIVS.carthage.milestones.growPast = +process.env.CARTH_PAST;
+// ROME_FREE_AQ=capital|all gives Rome a free Aqueduct in its capital, or in every city it founds.
+if (process.env.ROME_FREE_AQ) E.RULES.CIVS.rome.freeAqueduct = process.env.ROME_FREE_AQ;
 // GREECE_COLONY=2,3,3,3 sets Greece's Colonist cost (P,W,O,G); GREECE_MS=4,6,9,12 sets its Phalanx milestones.
 if (process.env.GREECE_COLONY) { const [P, W, O, G] = process.env.GREECE_COLONY.split(',').map(Number); E.RULES.CIVS.greece.costs.colony = { P, W, O, G }; }
 if (process.env.GREECE_MS) E.RULES.CIVS.greece.milestones.at = process.env.GREECE_MS.split(',').map(Number);
