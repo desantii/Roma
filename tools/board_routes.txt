@@ -2,8 +2,10 @@
 # tools/make_mapdata.py applies these over the automatic extraction from ROMA_Map.pdf.
 # Land: A|B|segments    Sea: SEA|A|B|segments|sea peril (1/0)
 Carthago|Utica|3
-Utica|Cirta|5
-Cirta|Portus Magnus|7
+# Designer's change after simulation: the board shows 5.
+Utica|Cirta|3
+# Designer's change after simulation: the board shows 7.
+Cirta|Portus Magnus|5
 Portus Magnus|Tingi|7
 Tingi|Sala|3
 Carthago|Girba|6
