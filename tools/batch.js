@@ -18,6 +18,9 @@ const AI = require(path.join(__dirname, '../game/ai.js'));
 const io = { choose: async (pid, req) => req.best };
 // Optional experiment: ROME_FREE=aqueduct node tools/batch.js ...
 if (process.env.ROME_FREE) E.RULES.CIVS.rome.freeBuilding = process.env.ROME_FREE;
+// GAUL_PAST=2 / CARTH_PAST=3 set the Population a city must grow past for their free Infantry.
+if (process.env.GAUL_PAST) E.RULES.CIVS.gaul.milestones.growPast = +process.env.GAUL_PAST;
+if (process.env.CARTH_PAST) E.RULES.CIVS.carthage.milestones.growPast = +process.env.CARTH_PAST;
 // GREECE_COLONY=2,3,3,3 sets Greece's Colonist cost (P,W,O,G); GREECE_MS=4,6,9,12 sets its Phalanx milestones.
 if (process.env.GREECE_COLONY) { const [P, W, O, G] = process.env.GREECE_COLONY.split(',').map(Number); E.RULES.CIVS.greece.costs.colony = { P, W, O, G }; }
 if (process.env.GREECE_MS) E.RULES.CIVS.greece.milestones.at = process.env.GREECE_MS.split(',').map(Number);
