@@ -46,7 +46,10 @@
       let col = a;
       if (g.unitCount(a) > 0) { try { col = g.split(a, { col: a.u.col }); } catch (e) { col = a; } }
       if (col.dest != null && col.path.length) continue;
-      const sites = freeSites(g, pid).map(n => ({ n: n.id, t: g.turnsTo(col, n.id) })).filter(x => x.t < Infinity).sort((x, y) => x.t - y.t);
+      // Prefer the home territory: a foreign site counts as 6 turns further away than it is.
+      const myCiv = g.P(pid).civ;
+      const sites = freeSites(g, pid).map(n => ({ n: n.id, t: g.turnsTo(col, n.id), home: n.terr === myCiv })).filter(x => x.t < Infinity)
+        .sort((x, y) => (x.t + (x.home ? 0 : 6)) - (y.t + (y.home ? 0 : 6)));
       if (!sites.length) continue;
       // avoid walking into danger
       const pick = sites.find(s => threatNear(g, pid, s.n, 2) === 0) || sites[0];
