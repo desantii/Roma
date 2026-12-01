@@ -31,6 +31,9 @@ if (process.env.GAUL_FASTCOL) E.RULES.CIVS.gaul.fastColonists = process.env.GAUL
 if (process.env.OF_CITIES) E.RULES.OF_MIN_CITIES = +process.env.OF_CITIES;
 // CARTH_FREEPORT=0 turns off Carthago's free Port in every founded city (for comparison).
 if (process.env.CARTH_FREEPORT === '0') E.RULES.CIVS.carthage.freePort = null;
+// CARTH_AQ=3,3,3,3 sets Carthago's Aqueduct cost (P,W,O,G); CARTH_ELE_P=2 sets the Elephant's Population cost.
+if (process.env.CARTH_AQ) { const [P, W, O, G] = process.env.CARTH_AQ.split(',').map(Number); E.RULES.CIVS.carthage.costs.aqueduct = { P, W, O, G }; }
+if (process.env.CARTH_ELE_P) E.RULES.CIVS.carthage.costs.elite = { ...E.RULES.CIVS.carthage.costs.elite, P: +process.env.CARTH_ELE_P };
 // GAUL_COLONY=2,3,3,3 sets Gallia's Colonist cost (P,W,O,G).
 if (process.env.GAUL_COLONY) { const [P, W, O, G] = process.env.GAUL_COLONY.split(',').map(Number); E.RULES.CIVS.gaul.costs.colony = { P, W, O, G }; }
 // GREECE_COLONY=2,3,3,3 sets Greece's Colonist cost (P,W,O,G); GREECE_MS=4,6,9,12 sets its Phalanx milestones.
