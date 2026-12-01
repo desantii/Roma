@@ -47,9 +47,8 @@ The digital game made these choices. Write them into the rulebook, or decide dif
 
 **Route changes (differ from the printed board):**
 - Added: Syracusae – Sparta by sea, **6 segments**.
-- Added: Cirta – Carthago Nova by sea, **8 segments** (Cirta becomes a coastal city).
-- Utica – Cirta by land: **3** (board: 5).
-- Cirta – Portus Magnus by land: **5** (board: 7).
+- Added sea routes from Cirta (Cirta becomes a coastal city): Cirta – Carthago Nova **8**, Utica – Cirta **3**,
+  Cirta – Portus Magnus **5**. The land routes Utica – Cirta (5) and Cirta – Portus Magnus (7) stay as printed.
 
 
 The digital map uses the route numbers on your printed board (`tools/board_routes.txt`); 132 of 167 routes

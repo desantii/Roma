@@ -42,7 +42,8 @@ for r in routes:
 missing = [k for k in OVERRIDES if not any(r.get('checked') and r['sea'] == k[2] and {nm(r['a']), nm(r['b'])} == {k[0], k[1]} for r in routes)]
 assert not missing, missing
 # Routes the designer added after simulation (not on the printed board): (A, B, sea, length, peril)
-ADDED = [('Syracusae', 'Sparta', True, 6, False), ('Cirta', 'Carthago Nova', True, 8, False)]
+ADDED = [('Syracusae', 'Sparta', True, 6, False), ('Cirta', 'Carthago Nova', True, 8, False),
+         ('Utica', 'Cirta', True, 3, False), ('Cirta', 'Portus Magnus', True, 5, False)]
 for x, y, sea, L, peril in ADDED:
     routes.append(dict(a=by_name[x], b=by_name[y], len=L, sea=sea, greekRoad=False, peril=peril, est=False, pts=[], checked=True, added=True))
 for i, r in enumerate(routes): r['id'] = i
