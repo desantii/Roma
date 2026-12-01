@@ -10,6 +10,8 @@ easy to change; tell Claude which ones you want different.
 | Topic | What the game does | Where to change it |
 |---|---|---|
 | Gallia Colonist | Costs **2 Population + 3/3/3** (was 3P), designer's change after simulation. | `CIVS.gaul.costs.colony` in `game/rules.js` |
+| Gallia Swift Settlers | Colonists moving alone get double movement on routes inside Gallia, designer's change after simulation. | `CIVS.gaul.fastColonists` in `game/rules.js` |
+| Overwhelming Force | Also requires **at least 10 cities**, designer's change after simulation. | `OF_MIN_CITIES` in `game/rules.js` |
 | Roma free building | **Free Aqueduct** in the capital instead of a free Colosseum, designer's change after simulation. | `CIVS.rome.freeBuilding` in `game/rules.js` |
 | Grecia Colonist | Costs **2 Population + 3/3/3**, like the others (was 2/2/2/2), designer's change after simulation. | `CIVS.greece.costs.colony` in `game/rules.js` |
 | Grecia milestones | Free Phalanx at Population **4, 8 and 12** (was 3, 6, 9, 12), designer's change after simulation. | `CIVS.greece.milestones` in `game/rules.js` |
@@ -56,10 +58,10 @@ current computer players:
 
 | Players | Grecia | Gallia | Aegyptus | Carthago | Roma |
 |---|---|---|---|---|---|
-| 3 | 50.2% | 0.0% | – | – | 49.8% |
-| 4 + Carthago | 92.4% | 0.0% | – | 0.0% | 7.6% |
-| 4 + Aegyptus | 19.8% | 0.0% | 27.6% | – | 52.6% |
-| 5 | 48.4% | 0.1% | 35.8% | 0.0% | 15.7% |
+| 3 | 39.8% | 16.3% | – | – | 43.9% |
+| 4 + Carthago | 75.0% | 18.0% | – | 0.0% | 7.0% |
+| 4 + Aegyptus | 18.2% | 17.8% | 20.4% | – | 43.6% |
+| 5 | 40.4% | 17.5% | 29.9% | 0.1% | 12.1% |
 
 - Grecia dominates: most home sites, the cheapest Colonist (2/2/2/2), pre-built roads and early Phalanxes.
 - Gallia has the fewest home sites (10) and the costliest Colonist (3 Population); it averages about 11 cities.

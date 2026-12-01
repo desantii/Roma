@@ -42,6 +42,7 @@
       inf: { cp: 1, attackBonus: 1, max: 3 },
       milestones: { growPast: 2, unit: 'inf' },
       noRoads: true, noWalls: true,
+      fastColonists: 'home', // designer's change: Colonists moving alone get double movement inside Gallia
       costs: {
         colony: C(2, 3, 3, 3) /* designer's change after simulation (was 3P) */, road: null, aqueduct: C(3, 3, 3, 3), colosseum: C(4, 4, 4, 4),
         port: C(2, 3, 1, 1), walls: null, inf: C(1, 1, 1, 2), elite: C(2, 2, 2, 3),
@@ -157,7 +158,7 @@
     ['nostrum', 'Mare Nostrum', 'Each player gains 1 resource for every Port they control.', true],
   ].map(([id, title, text, good]) => ({ id, title, text, good }));
 
-  const RULES = { CIVS, DECKS, CARD_TEXT, GODS, MASTERPIECE_COST, MAX_POP: 12, TURN_LIMIT: 50, ARMY_TOKENS: 20 };
+  const RULES = { CIVS, DECKS, CARD_TEXT, GODS, MASTERPIECE_COST, MAX_POP: 12, OF_MIN_CITIES: 10 /* designer's change: Overwhelming Force also needs 10 cities */, TURN_LIMIT: 50, ARMY_TOKENS: 20 };
   globalThis.ROMA_RULES = RULES;
   if (typeof module !== 'undefined') module.exports = RULES;
 })();

@@ -12,6 +12,8 @@ are summarized in `DESIGN_NOTES.md` and the git history.
 | 2 | Grecia card, Nation Stats | Colony 2P 2W 2O 2G | Colony **2P 3W 3O 3G** |
 | 3 | Roma card, Nation Stats | Free **Colosseum** in Capital | Free **Aqueduct** in Capital |
 | 4 | Gallia card, Nation Stats | Colony 3P 3W 3O 3G | Colony **2P 3W 3O 3G** |
+| 5 | Gallia card (new ability) | – | **Swift Settlers:** a Colonist moving on its own (no other units) moves 2 segments per turn on routes with both ends inside Gallia |
+| 6 | Rulebook 5.3 Overwhelming Force, Quick Reference, Strategy Guide | 50+ units and more than double every opponent's units | Same, **and control at least 10 cities** |
 
 ## 2. Rules the manual doesn't settle
 
