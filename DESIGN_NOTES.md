@@ -9,6 +9,7 @@ easy to change; tell Claude which ones you want different.
 
 | Topic | What the game does | Where to change it |
 |---|---|---|
+| Roma free building | **Free Aqueduct** in the capital instead of a free Colosseum, designer's change after simulation. | `CIVS.rome.freeBuilding` in `game/rules.js` |
 | Grecia Colonist | Costs **2 Population + 3/3/3**, like the others (was 2/2/2/2), designer's change after simulation. | `CIVS.greece.costs.colony` in `game/rules.js` |
 | Grecia milestones | Free Phalanx at Population **4, 8 and 12** (was 3, 6, 9, 12), designer's change after simulation. | `CIVS.greece.milestones` in `game/rules.js` |
 | Free milestone units | Each Population level gives its free unit **once per city**, for every nation (Rulebook 3.3), including Gallia's and Carthago's "every time a city grows past…" Infantry. | `milestone` in `game/engine.js` |
@@ -54,10 +55,10 @@ current computer players:
 
 | Players | Grecia | Gallia | Aegyptus | Carthago | Roma |
 |---|---|---|---|---|---|
-| 3 | 82.3% | 0.3% | – | – | 17.4% |
-| 4 + Carthago | 97.0% | 0.4% | – | 0.2% | 2.4% |
-| 4 + Aegyptus | 41.0% | 0.2% | 39.0% | – | 19.8% |
-| 5 | 58.7% | 0.0% | 37.4% | 0.1% | 3.8% |
+| 3 | 50.2% | 0.0% | – | – | 49.8% |
+| 4 + Carthago | 92.4% | 0.0% | – | 0.0% | 7.6% |
+| 4 + Aegyptus | 19.8% | 0.0% | 27.6% | – | 52.6% |
+| 5 | 48.4% | 0.1% | 35.8% | 0.0% | 15.7% |
 
 - Grecia dominates: most home sites, the cheapest Colonist (2/2/2/2), pre-built roads and early Phalanxes.
 - Gallia has the fewest home sites (10) and the costliest Colonist (3 Population); it averages about 11 cities.

@@ -9,7 +9,7 @@
       elite: { key: 'legion', name: 'Legion', cp: 2, bonus: 'attack', max: 3 },
       inf: { cp: 1 },
       milestones: { at: [4, 6, 8, 10, 12], unit: 'elite' },
-      freeBuilding: 'colosseum',
+      freeBuilding: 'aqueduct', // designer's change after simulation (was a free Colosseum)
       costs: {
         colony: C(2, 3, 3, 3), road: C(0, 1, 1, 1), aqueduct: C(2, 2, 2, 2), colosseum: C(3, 3, 3, 3),
         port: C(2, 3, 1, 1), walls: C(4, 4, 3, 3), inf: C(1, 2, 1, 2), elite: C(2, 3, 1, 2),
