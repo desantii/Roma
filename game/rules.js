@@ -57,11 +57,11 @@
       name: 'Carthago', adj: 'Carthaginian', color: '#6b3aa0', light: '#c9b3e3',
       elite: { key: 'elephant', name: 'Elephant', cp: 3, bonus: 'attack', max: 3 },
       inf: { cp: 1 },
-      milestones: { growPast: 4, unit: 'inf' },
+      milestones: { growPast: 2, unit: 'inf' }, // designer's change: free Infantry from Population 3 (was past 4)
       freeBuilding: 'port', waterDouble: true,
       freePort: 'all', // designer's change: every coastal city Carthago founds starts with a Port
       costs: {
-        colony: C(2, 3, 3, 3), road: C(0, 2, 2, 2), aqueduct: C(4, 4, 4, 4), colosseum: C(5, 5, 5, 5),
+        colony: C(2, 3, 3, 3), road: C(0, 2, 2, 2), aqueduct: C(3, 3, 3, 3) /* designer's change (was 4/4/4/4) */, colosseum: C(5, 5, 5, 5),
         port: C(2, 3, 1, 1), walls: C(4, 4, 3, 3), inf: C(1, 2, 1, 2), elite: C(3, 3, 2, 4),
       },
       heroes: [

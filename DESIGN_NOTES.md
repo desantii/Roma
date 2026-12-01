@@ -12,6 +12,7 @@ easy to change; tell Claude which ones you want different.
 | Gallia Colonist | Costs **2 Population + 3/3/3** (was 3P), designer's change after simulation. | `CIVS.gaul.costs.colony` in `game/rules.js` |
 | Gallia Swift Settlers | Colonists moving alone get double movement on routes inside Gallia, designer's change after simulation. | `CIVS.gaul.fastColonists` in `game/rules.js` |
 | Overwhelming Force | Also requires **at least 10 cities**, designer's change after simulation. | `OF_MIN_CITIES` in `game/rules.js` |
+| Carthago Aqueduct and milestones | Aqueduct **3P 3/3/3** (was 4/4/4/4); free Infantry from Population **3** (was past 4). Designer's changes after simulation. | `CIVS.carthage` in `game/rules.js` |
 | Carthago free Ports | Every coastal city Carthago founds starts with a Port, designer's change after simulation. | `CIVS.carthage.freePort` in `game/rules.js` |
 | Syracusae – Sparta | New 6-segment sea route added by the designer (not on the printed board). | `ADDED` in `tools/make_mapdata.py` |
 | Carthaginian sea routes | Added sea routes Cirta – Carthago Nova (8), Utica – Cirta (3) and Cirta – Portus Magnus (5); Carthago – Caralis lengthened to 5 (board 3). Designer's changes. | `ADDED` in `tools/make_mapdata.py` |

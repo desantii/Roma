@@ -15,6 +15,8 @@ are summarized in `DESIGN_NOTES.md` and the git history.
 | 5 | Gallia card (new ability) | – | **Swift Settlers:** a Colonist moving on its own (no other units) moves 2 segments per turn on routes with both ends inside Gallia |
 | 6 | Rulebook 5.3 Overwhelming Force, Quick Reference, Strategy Guide | 50+ units and more than double every opponent's units | Same, **and control at least 10 cities** |
 | 7 | Carthago card, Nation Stats | Free Port in Capital | Free Port in Capital **and in every coastal city it founds** |
+| 8 | Carthago card, Nation Stats | Aqueduct 4P 4W 4O 4G | Aqueduct **3P 3W 3O 3G** |
+| 9 | Carthago card | Free Infantry every time any city grows past Population 4 | Free Infantry when any city reaches Population **3** or more (once per city per level) |
 
 ## 2. Rules the manual doesn't settle
 
