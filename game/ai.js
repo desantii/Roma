@@ -34,7 +34,7 @@
   }
   function canFoundAt(g, pid, n) {
     const p = g.P(pid), terr = MAP.nodes[n].terr;
-    return terr === p.civ || p.conqTerr.includes(terr) || (p.stats.foundedHome || 0) >= 5;
+    return terr === p.civ || p.conqTerr.includes(terr) || (p.stats.foundedHome || 0) >= (E.RULES.CIVS[p.civ].expandAfter ?? 5);
   }
 
   async function moveColonists(g, pid) {

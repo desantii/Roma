@@ -42,8 +42,9 @@
       inf: { cp: 1, attackBonus: 1, max: 3 },
       milestones: { growPast: 2, unit: 'inf' },
       noRoads: true, noWalls: true,
+      expandAfter: 3, // designer's change: may settle outside its territory after 3 home cities (rulebook: 5)
       costs: {
-        colony: C(3, 3, 3, 3), road: null, aqueduct: C(3, 3, 3, 3), colosseum: C(4, 4, 4, 4),
+        colony: C(2, 3, 3, 3) /* designer's change after simulation (was 3P) */, road: null, aqueduct: C(3, 3, 3, 3), colosseum: C(4, 4, 4, 4),
         port: C(2, 3, 1, 1), walls: null, inf: C(1, 1, 1, 2), elite: C(2, 2, 2, 3),
       },
       heroes: [

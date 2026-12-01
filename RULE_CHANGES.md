@@ -11,6 +11,8 @@ are summarized in `DESIGN_NOTES.md` and the git history.
 | 1 | Grecia card, Nation Stats | Grow to 3, 6, 9 or 12: gain one free Phalanx | Grow to **4, 8 or 12**: gain one free Phalanx |
 | 2 | Grecia card, Nation Stats | Colony 2P 2W 2O 2G | Colony **2P 3W 3O 3G** |
 | 3 | Roma card, Nation Stats | Free **Colosseum** in Capital | Free **Aqueduct** in Capital |
+| 4 | Gallia card, Nation Stats | Colony 3P 3W 3O 3G | Colony **2P 3W 3O 3G** |
+| 5 | Gallia card (new ability), Rulebook 2.1 | Found cities outside your territory after conquering a city there or founding **5** at home | Gallia may do so after founding **3** at home |
 
 ## 2. Rules the manual doesn't settle
 

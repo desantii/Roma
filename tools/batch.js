@@ -23,6 +23,8 @@ if (process.env.GAUL_PAST) E.RULES.CIVS.gaul.milestones.growPast = +process.env.
 if (process.env.CARTH_PAST) E.RULES.CIVS.carthage.milestones.growPast = +process.env.CARTH_PAST;
 // ROME_FREE_AQ=capital|all gives Rome a free Aqueduct in its capital, or in every city it founds.
 if (process.env.ROME_FREE_AQ) E.RULES.CIVS.rome.freeAqueduct = process.env.ROME_FREE_AQ;
+// EXPAND_ALL=3 sets the home-city threshold for settling outside the territory for every nation.
+if (process.env.EXPAND_ALL) for (const c of Object.values(E.RULES.CIVS)) c.expandAfter = +process.env.EXPAND_ALL;
 // GAUL_COLONY=2,3,3,3 sets Gallia's Colonist cost (P,W,O,G).
 if (process.env.GAUL_COLONY) { const [P, W, O, G] = process.env.GAUL_COLONY.split(',').map(Number); E.RULES.CIVS.gaul.costs.colony = { P, W, O, G }; }
 // GREECE_COLONY=2,3,3,3 sets Greece's Colonist cost (P,W,O,G); GREECE_MS=4,6,9,12 sets its Phalanx milestones.

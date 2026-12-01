@@ -546,8 +546,9 @@
       const p = this.P(a.owner), terr = MAP.nodes[a.pos.n].terr;
       if (terr === p.civ) return null;
       if (p.conqTerr.includes(terr)) return null;
-      if (p.stats.foundedHome >= 5) return null;
-      return 'Outside your territory: conquer a city there or found 5 at home first';
+      const need = CIVS[p.civ].expandAfter ?? 5; // home cities needed before settling elsewhere (Rulebook 2.1: 5)
+      if ((p.stats.foundedHome || 0) >= need) return null;
+      return `Outside your territory: conquer a city there or found ${need} at home first`;
     }
     found(a, silo) {
       const why = this.foundWhyNot(a); if (why) throw new Error(why);
