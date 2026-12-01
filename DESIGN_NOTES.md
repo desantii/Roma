@@ -9,6 +9,7 @@ easy to change; tell Claude which ones you want different.
 
 | Topic | What the game does | Where to change it |
 |---|---|---|
+| Grecia milestones | Free Phalanx at Population **4, 8 and 12** (was 3, 6, 9, 12), designer's change after simulation. | `CIVS.greece.milestones` in `game/rules.js` |
 | Free milestone units | Each Population level gives its free unit **once per city**, for every nation (Rulebook 3.3), including Gallia's and Carthago's "every time a city grows past…" Infantry. | `milestone` in `game/engine.js` |
 | Masterpiece cost | **4 Population + 8 Wine + 8 Oil + 8 Grain**, resources pooled from any of your cities. The sources give no cost. | `MASTERPIECE_COST` in `game/rules.js` |
 | Pax Mediterranea | Both conditions need at least **15 cities**. Read literally, "more than double every opponent's cities" ends the game on turn ~10 the moment one player founds a third city. | `checkVictory` in `game/engine.js` |
@@ -46,16 +47,16 @@ Caralis–Massilia, Carthago Nova–Gades, Rhodus–Alexandria, Massilia–Palma
 
 ## Balance observations from computer-only test games
 
-`node tools/batch.js 1000 5` plays 1000 computer-only games and prints statistics. Fresh baseline with the
-**original rules** (Rulebook v1.9, Nation Stats 050826), the map checked against the board, and the current
-computer players:
+`node tools/batch.js 1000 5` plays 1000 computer-only games and prints statistics. Win rates with the
+original rules plus the changes listed in the table above, the map checked against the board, and the
+current computer players:
 
 | Players | Grecia | Gallia | Aegyptus | Carthago | Roma |
 |---|---|---|---|---|---|
-| 3 | 98.9% | 0.0% | – | – | 1.1% |
-| 4 + Carthago | 100.0% | 0.0% | – | 0.0% | 0.0% |
-| 4 + Aegyptus | 77.0% | 0.0% | 18.6% | – | 4.4% |
-| 5 | 84.5% | 0.0% | 14.7% | 0.0% | 0.8% |
+| 3 | 94.7% | 0.0% | – | – | 5.3% |
+| 4 + Carthago | 99.6% | 0.2% | – | 0.0% | 0.2% |
+| 4 + Aegyptus | 64.0% | 0.0% | 26.6% | – | 9.4% |
+| 5 | 77.0% | 0.1% | 21.0% | 0.0% | 1.9% |
 
 - Grecia dominates: most home sites, the cheapest Colonist (2/2/2/2), pre-built roads and early Phalanxes.
 - Gallia has the fewest home sites (10) and the costliest Colonist (3 Population); it averages about 11 cities.

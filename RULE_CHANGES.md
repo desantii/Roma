@@ -4,7 +4,13 @@ The digital game now plays the **original rules** (Official Rulebook v1.9, Natio
 cards). Balance changes tested in simulation were rolled back on 1 December 2026 to start fresh; their results
 are summarized in `DESIGN_NOTES.md` and the git history.
 
-## 1. Rules the manual doesn't settle
+## 1. Rule changes you decided
+
+| # | Where | Old | New |
+|---|---|---|---|
+| 1 | Grecia card, Nation Stats | Grow to 3, 6, 9 or 12: gain one free Phalanx | Grow to **4, 8 or 12**: gain one free Phalanx |
+
+## 2. Rules the manual doesn't settle
 
 The digital game made these choices. Write them into the rulebook, or decide differently.
 
@@ -27,11 +33,11 @@ The digital game made these choices. Write them into the rulebook, or decide dif
 | Pax Deorum | The "reposition up to 3 units" part isn't in the game. |
 | Draft | Snake draft replaced by a setup screen. The last seat still gets +1 basic resource. |
 
-## 2. Quick Strategy Guide v1.3
+## 3. Quick Strategy Guide v1.3
 
 - **Gaul** "rewards ... road-building across the continent", but Gaul can't build roads.
 
-## 3. Map
+## 4. Map
 
 The digital map uses the route numbers on your printed board (`tools/board_routes.txt`); 132 of 167 routes
 were checked against your close-ups. The only estimate is the unnumbered stretch from the Hellespont to

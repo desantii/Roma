@@ -24,7 +24,7 @@
       name: 'Grecia', adj: 'Greek', color: '#2f9aa6', light: '#a6dce2',
       elite: { key: 'phalanx', name: 'Phalanx', cp: 2, bonus: 'defend', max: 3 },
       inf: { cp: 1 },
-      milestones: { at: [3, 6, 9, 12], unit: 'elite' },
+      milestones: { at: [4, 8, 12], unit: 'elite' }, // designer's change after simulation (was 3, 6, 9, 12)
       greekRoads: true,
       costs: {
         colony: C(2, 2, 2, 2), road: C(0, 2, 2, 2), aqueduct: C(3, 3, 3, 3), colosseum: C(4, 4, 4, 4),
