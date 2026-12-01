@@ -14,6 +14,7 @@ are summarized in `DESIGN_NOTES.md` and the git history.
 | 4 | Gallia card, Nation Stats | Colony 3P 3W 3O 3G | Colony **2P 3W 3O 3G** |
 | 5 | Gallia card (new ability) | – | **Swift Settlers:** a Colonist moving on its own (no other units) moves 2 segments per turn on routes with both ends inside Gallia |
 | 6 | Rulebook 5.3 Overwhelming Force, Quick Reference, Strategy Guide | 50+ units and more than double every opponent's units | Same, **and control at least 10 cities** |
+| 7 | Carthago card, Nation Stats | Free Port in Capital | Free Port in Capital **and in every coastal city it founds** |
 
 ## 2. Rules the manual doesn't settle
 
@@ -43,6 +44,9 @@ The digital game made these choices. Write them into the rulebook, or decide dif
 - **Gaul** "rewards ... road-building across the continent", but Gaul can't build roads.
 
 ## 4. Map
+
+**Added route (not on the printed board):** Syracusae – Sparta by sea, **6 segments**.
+
 
 The digital map uses the route numbers on your printed board (`tools/board_routes.txt`); 132 of 167 routes
 were checked against your close-ups. The only estimate is the unnumbered stretch from the Hellespont to

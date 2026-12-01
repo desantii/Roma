@@ -29,6 +29,8 @@ if (process.env.EXPAND_ALL) for (const c of Object.values(E.RULES.CIVS)) c.expan
 if (process.env.GAUL_FASTCOL) E.RULES.CIVS.gaul.fastColonists = process.env.GAUL_FASTCOL === 'home' ? 'home' : true;
 // OF_CITIES=10 makes Overwhelming Force also require that many cities.
 if (process.env.OF_CITIES) E.RULES.OF_MIN_CITIES = +process.env.OF_CITIES;
+// CARTH_FREEPORT=0 turns off Carthago's free Port in every founded city (for comparison).
+if (process.env.CARTH_FREEPORT === '0') E.RULES.CIVS.carthage.freePort = null;
 // GAUL_COLONY=2,3,3,3 sets Gallia's Colonist cost (P,W,O,G).
 if (process.env.GAUL_COLONY) { const [P, W, O, G] = process.env.GAUL_COLONY.split(',').map(Number); E.RULES.CIVS.gaul.costs.colony = { P, W, O, G }; }
 // GREECE_COLONY=2,3,3,3 sets Greece's Colonist cost (P,W,O,G); GREECE_MS=4,6,9,12 sets its Phalanx milestones.

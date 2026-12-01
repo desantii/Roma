@@ -561,6 +561,7 @@
       const c = this.newCity(a.pos.n, a.owner, 1);
       c.silo = silo || { W: 1, O: 1, G: 0 };
       if (this.civ(a.owner).freeAqueduct === 'all') c.b.aqueduct = 1;
+      if (this.civ(a.owner).freePort === 'all' && adj[c.id].some(r => r.sea)) c.b.port = 1;
       c.fresh = true;
       p.stats.founded++; if (MAP.nodes[a.pos.n].terr === p.civ) p.stats.foundedHome = (p.stats.foundedHome || 0) + 1;
       this.log(`${p.name} founds ${this.nodeName(a.pos.n)}.`, a.owner);
@@ -758,6 +759,7 @@
           const n = await this.io.choose(pid, { kind: 'site', title: 'Found a new city', options: sites.map(n => ({ value: n.id, label: n.name })), best: sites[0].id });
           const c = this.newCity(n, pid, 1); c.silo = { W: 1, O: 1, G: 0 }; c.fresh = true; p.stats.founded++;
           if (civ.freeAqueduct === 'all') c.b.aqueduct = 1;
+          if (civ.freePort === 'all' && adj[c.id].some(r => r.sea)) c.b.port = 1;
           if (MAP.nodes[n].terr === p.civ) p.stats.foundedHome = (p.stats.foundedHome || 0) + 1;
           this.log(`${p.name} founds ${this.nodeName(n)}.`, pid); this.checkHeroes(pid); return;
         }

@@ -59,6 +59,7 @@
       inf: { cp: 1 },
       milestones: { growPast: 4, unit: 'inf' },
       freeBuilding: 'port', waterDouble: true,
+      freePort: 'all', // designer's change: every coastal city Carthago founds starts with a Port
       costs: {
         colony: C(2, 3, 3, 3), road: C(0, 2, 2, 2), aqueduct: C(4, 4, 4, 4), colosseum: C(5, 5, 5, 5),
         port: C(2, 3, 1, 1), walls: C(4, 4, 3, 3), inf: C(1, 2, 1, 2), elite: C(3, 3, 2, 4),

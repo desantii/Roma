@@ -41,6 +41,10 @@ for r in routes:
             if peril is not None: r['peril'] = peril
 missing = [k for k in OVERRIDES if not any(r.get('checked') and r['sea'] == k[2] and {nm(r['a']), nm(r['b'])} == {k[0], k[1]} for r in routes)]
 assert not missing, missing
+# Routes the designer added after simulation (not on the printed board): (A, B, sea, length, peril)
+ADDED = [('Syracusae', 'Sparta', True, 6, False)]
+for x, y, sea, L, peril in ADDED:
+    routes.append(dict(a=by_name[x], b=by_name[y], len=L, sea=sea, greekRoad=False, peril=peril, est=False, pts=[], checked=True, added=True))
 for i, r in enumerate(routes): r['id'] = i
 out = 'globalThis.ROMA_MAP = ' + json.dumps(dict(w=3060, h=2160, nodes=nodes, routes=routes), separators=(',', ':')) + ';\n'
 out += 'if (typeof module !== "undefined") module.exports = globalThis.ROMA_MAP;\n'
