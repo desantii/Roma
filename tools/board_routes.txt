@@ -101,7 +101,8 @@ SEA|Genua|Roma|4|0
 SEA|Aleria|Roma|3|0
 SEA|Roma|Caralis|4|0
 SEA|Roma|Neapolis|3|0
-SEA|Caralis|Carthago|3|0
+# Designer's change after simulation: the board shows 3.
+SEA|Caralis|Carthago|5|0
 SEA|Carthago|Syracusae|5|0
 SEA|Carthago|Girba|4|0
 SEA|Girba|Leptis Magna|4|0
