@@ -36,6 +36,8 @@ if (process.env.CARTH_AQ) { const [P, W, O, G] = process.env.CARTH_AQ.split(',')
 if (process.env.CARTH_ELE_P) E.RULES.CIVS.carthage.costs.elite = { ...E.RULES.CIVS.carthage.costs.elite, P: +process.env.CARTH_ELE_P };
 // GAUL_COLONY=2,3,3,3 sets Gallia's Colonist cost (P,W,O,G).
 if (process.env.GAUL_COLONY) { const [P, W, O, G] = process.env.GAUL_COLONY.split(',').map(Number); E.RULES.CIVS.gaul.costs.colony = { P, W, O, G }; }
+// GREECE_AQ=4,4,4,4 sets Greece's Aqueduct cost (P,W,O,G).
+if (process.env.GREECE_AQ) { const [P, W, O, G] = process.env.GREECE_AQ.split(',').map(Number); E.RULES.CIVS.greece.costs.aqueduct = { P, W, O, G }; }
 // GREECE_COLONY=2,3,3,3 sets Greece's Colonist cost (P,W,O,G); GREECE_MS=4,6,9,12 sets its Phalanx milestones.
 if (process.env.GREECE_COLONY) { const [P, W, O, G] = process.env.GREECE_COLONY.split(',').map(Number); E.RULES.CIVS.greece.costs.colony = { P, W, O, G }; }
 if (process.env.GREECE_MS) E.RULES.CIVS.greece.milestones.at = process.env.GREECE_MS.split(',').map(Number);
