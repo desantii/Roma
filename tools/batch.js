@@ -27,6 +27,8 @@ if (process.env.ROME_FREE_AQ) E.RULES.CIVS.rome.freeAqueduct = process.env.ROME_
 if (process.env.EXPAND_ALL) for (const c of Object.values(E.RULES.CIVS)) c.expandAfter = +process.env.EXPAND_ALL;
 // GAUL_FASTCOL=1 gives Gallic Colonists (moving alone) double movement; GAUL_FASTCOL=home only inside Gallia.
 if (process.env.GAUL_FASTCOL) E.RULES.CIVS.gaul.fastColonists = process.env.GAUL_FASTCOL === 'home' ? 'home' : true;
+// OF_CITIES=10 makes Overwhelming Force also require that many cities.
+if (process.env.OF_CITIES) E.RULES.OF_MIN_CITIES = +process.env.OF_CITIES;
 // GAUL_COLONY=2,3,3,3 sets Gallia's Colonist cost (P,W,O,G).
 if (process.env.GAUL_COLONY) { const [P, W, O, G] = process.env.GAUL_COLONY.split(',').map(Number); E.RULES.CIVS.gaul.costs.colony = { P, W, O, G }; }
 // GREECE_COLONY=2,3,3,3 sets Greece's Colonist cost (P,W,O,G); GREECE_MS=4,6,9,12 sets its Phalanx milestones.
