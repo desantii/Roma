@@ -9,13 +9,8 @@ easy to change; tell Claude which ones you want different.
 
 | Topic | What the game does | Where to change it |
 |---|---|---|
+| Free milestone units | Each Population level gives its free unit **once per city**, for every nation (Rulebook 3.3), including Gallia's and Carthago's "every time a city grows past…" Infantry. | `milestone` in `game/engine.js` |
 | Masterpiece cost | **4 Population + 8 Wine + 8 Oil + 8 Grain**, resources pooled from any of your cities. The sources give no cost. | `MASTERPIECE_COST` in `game/rules.js` |
-| Overwhelming Force | Also requires controlling **at least 10 cities** (designer's change after simulation). Gallia's long routes and lack of roads now slow its path to this victory. | `checkVictory` in `game/engine.js` |
-| Grecia milestones | Free Phalanx at Population **4, 8 and 12** (was 3, 6, 9, 12), designer's change after simulation. | `CIVS.greece.milestones` in `game/rules.js` |
-| Grecia Colonist | Costs **2 Population + 3/3/3**, like the others (was 2/2/2/2), designer's change after simulation. | `CIVS.greece.costs.colony` in `game/rules.js` |
-| Roma free building | **Free Aqueduct** in the capital instead of a free Colosseum (designer's change after simulation). | `CIVS.rome.freeBuilding` in `game/rules.js` |
-| Roma growth | Roman cities need **no Aqueduct to grow past 5**; growing past 10 still needs 2 Aqueducts + 1 Colosseum. Growth from Population 8 costs **no extra resources**. Maximum stays 12. (Designer's change after simulation.) | `CIVS.rome.growth` in `game/rules.js` |
-| Gallia milestone | Free Infantry every time any city grows **past Population 3** (was 2), designer's change after simulation. | `CIVS.gaul.milestones` in `game/rules.js` |
 | Pax Mediterranea | Both conditions need at least **15 cities**. Read literally, "more than double every opponent's cities" ends the game on turn ~10 the moment one player founds a third city. | `checkVictory` in `game/engine.js` |
 | Growth per turn | A city grows at most **once per turn**. The full WOG set is not consumed, so without this limit it would grow without end. | `produce` in `game/engine.js` |
 | Maximum Population | **12**, the last row of the growth table and the last milestone. | `MAX_POP` in `game/rules.js` |
@@ -51,15 +46,20 @@ Caralis–Massilia, Carthago Nova–Gades, Rhodus–Alexandria, Massilia–Palma
 
 ## Balance observations from computer-only test games
 
-`node tools/batch.js 1000 5` plays 1000 computer-only games and prints statistics. Win rates with the
-current rules (Gallia and Carthago claim each free Infantry once per city per Population level):
+`node tools/batch.js 1000 5` plays 1000 computer-only games and prints statistics. Fresh baseline with the
+**original rules** (Rulebook v1.9, Nation Stats 050826), the map checked against the board, and the current
+computer players:
 
 | Players | Grecia | Gallia | Aegyptus | Carthago | Roma |
 |---|---|---|---|---|---|
-| 3 | 46.6% | 0.0% | – | – | 53.4% |
-| 4 + Carthago | 81.4% | 0.0% | – | 0.0% | 18.6% |
-| 4 + Aegyptus | 17.0% | 0.0% | 31.4% | – | 51.6% |
-| 5 | 34.8% | 0.0% | 36.4% | 0.0% | 28.8% |
+| 3 | 98.9% | 0.0% | – | – | 1.1% |
+| 4 + Carthago | 100.0% | 0.0% | – | 0.0% | 0.0% |
+| 4 + Aegyptus | 77.0% | 0.0% | 18.6% | – | 4.4% |
+| 5 | 84.5% | 0.0% | 14.7% | 0.0% | 0.8% |
 
-- Gallia and Carthago relied on re-earning free Infantry; without it neither wins. They need compensation.
+- Grecia dominates: most home sites, the cheapest Colonist (2/2/2/2), pre-built roads and early Phalanxes.
+- Gallia has the fewest home sites (10) and the costliest Colonist (3 Population); it averages about 11 cities.
+- Roma loses its capital in about a third of games when Carthago plays (Caralis – Roma is 4 sea segments).
+- `tools/batch.js` accepts switches to test changes without editing the rules (ROME_FREE, ROME_GROWTH,
+  GREECE_COLONY, GREECE_MS, GAUL_PAST, CARTH_PAST, ROUTE_PATCH, AGGRO, GROW).
 - These results come from a simple computer opponent, so treat them as hints, not verdicts.

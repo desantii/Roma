@@ -9,10 +9,7 @@
       elite: { key: 'legion', name: 'Legion', cp: 2, bonus: 'attack', max: 3 },
       inf: { cp: 1 },
       milestones: { at: [4, 6, 8, 10, 12], unit: 'elite' },
-      freeBuilding: 'aqueduct', // designer's change after simulation (was a free Colosseum)
-      // Designer's change after simulation: Roman cities need no Aqueduct to grow past 5 (Pop 10 -> 11
-      // still needs 2 Aqueducts + 1 Colosseum), and growth from Population 8 costs no extra resources.
-      growth: { noAqueduct5: true, noBigCityCost: true },
+      freeBuilding: 'colosseum',
       costs: {
         colony: C(2, 3, 3, 3), road: C(0, 1, 1, 1), aqueduct: C(2, 2, 2, 2), colosseum: C(3, 3, 3, 3),
         port: C(2, 3, 1, 1), walls: C(4, 4, 3, 3), inf: C(1, 2, 1, 2), elite: C(2, 3, 1, 2),
@@ -27,10 +24,10 @@
       name: 'Grecia', adj: 'Greek', color: '#2f9aa6', light: '#a6dce2',
       elite: { key: 'phalanx', name: 'Phalanx', cp: 2, bonus: 'defend', max: 3 },
       inf: { cp: 1 },
-      milestones: { at: [4, 8, 12], unit: 'elite' }, // designer's change after simulation (was 3, 6, 9, 12)
+      milestones: { at: [3, 6, 9, 12], unit: 'elite' },
       greekRoads: true,
       costs: {
-        colony: C(2, 3, 3, 3) /* was 2/2/2/2 before simulation */, road: C(0, 2, 2, 2), aqueduct: C(3, 3, 3, 3), colosseum: C(4, 4, 4, 4),
+        colony: C(2, 2, 2, 2), road: C(0, 2, 2, 2), aqueduct: C(3, 3, 3, 3), colosseum: C(4, 4, 4, 4),
         port: C(2, 3, 1, 1), walls: C(4, 4, 3, 3), inf: C(1, 2, 1, 2), elite: C(2, 3, 1, 2),
       },
       heroes: [
@@ -43,7 +40,7 @@
       name: 'Gallia', adj: 'Gallic', color: '#2f7a45', light: '#a9d3b4',
       elite: { key: 'cavalry', name: 'Cavalry', cp: 2, bonus: 'doublemove', max: 0 },
       inf: { cp: 1, attackBonus: 1, max: 3 },
-      milestones: { growPast: 3, unit: 'inf' },
+      milestones: { growPast: 2, unit: 'inf' },
       noRoads: true, noWalls: true,
       costs: {
         colony: C(3, 3, 3, 3), road: null, aqueduct: C(3, 3, 3, 3), colosseum: C(4, 4, 4, 4),
